@@ -16,6 +16,7 @@ TEXTO, APOIO, GRELHA, GRELHA_2, CONTORNO = (
 AZUL, LARANJA, VERDE, ROXO, AMARELO = (
     "#257de0", "#e4572e", "#008a17", "#9467bd", "#e09b00")
 LIGACAO = "#cccccc"                       # arestas já existentes
+LINHA = (0.4, 0.4, 0.4, 0.5)              # cinzento transparente, em vez de preto
 
 CORES_REGIMES = {"Subcrítico": ROXO, "Crítico": AMARELO,
                  "Supercrítico": AZUL, "Conexo": VERDE}

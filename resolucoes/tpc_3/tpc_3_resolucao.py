@@ -125,9 +125,9 @@ def exercicio_1() -> None:
                    if set(e) not in [set(t) for t in tracejadas]]
         nx.draw_networkx_edges(G, POS, antigas, ax=ax, edge_color="#7f96c4", width=1.4)
         nx.draw_networkx_edges(G, POS, tracejadas, ax=ax, style=":", width=1.6,
-                               edge_color=tema.TEXTO)
+                               edge_color=[tema.LINHA] * len(tracejadas))
         nx.draw_networkx_nodes(
-            G, POS, ax=ax, node_size=190, edgecolors="black",
+            G, POS, ax=ax, node_size=190, edgecolors=tema.LINHA,
             node_color=["white" if v in novos else CORES[v] for v in G])
         nx.draw_networkx_labels(G, POS, ax=ax, font_size=8)
         ax.set(xlim=(-0.3, 2.5 if passo == 6 else 1.8), ylim=(-0.3, 2.3))
@@ -236,7 +236,7 @@ def desenhar_iteracoes(historico) -> None:
         nx.draw_networkx_nodes(
             G, pos, ax=ax, node_size=[130 + 45 * G.degree(v) for v in G],
             node_color=["#f6b9a8" if v == novo else "#c4dbf7" for v in G],
-            edgecolors="black")
+            edgecolors=tema.LINHA)
         nx.draw_networkx_labels(G, pos, {v: v + 1 for v in G}, ax=ax, font_size=9)
         ax.set(xlim=(-1.25, 1.25), ylim=(-1.25, 1.25))
         ax.set_title(f"t = {t}   n = {len(G)}   arestas = {G.number_of_edges()}")

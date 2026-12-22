@@ -231,7 +231,7 @@ def plot_distribuicoes_graus(resultados) -> list[str]:
         fig, ax = plt.subplots(figsize=(6.4, 4.4))
         ax.bar(ks, [(graus == k).mean() for k in ks], color=reg["cor"], alpha=0.55,
                label="rede obtida")
-        ax.plot(ks, binom.pmf(ks, N - 1, a.p), "o-", color=tema.TEXTO, ms=4, lw=1.4,
+        ax.plot(ks, binom.pmf(ks, N - 1, a.p), "o-", color=tema.LINHA, ms=4, lw=1.4,
                 label=f"Bin({N - 1}, {a.p})")
         ax.plot(ks, poisson.pmf(ks, a.k_teorico), "s--", color=tema.LARANJA, ms=4,
                 lw=1.2, label=f"Poisson({a.k_teorico:.2f})")
@@ -259,13 +259,13 @@ def plot_transicao_fase(n: int, resultados) -> str:
     for x0, x1, cor, texto in faixas:
         ax.axvspan(x0, x1, color=cor, alpha=0.07)
         ax.text((x0 + x1) / 2, 1.04, texto, ha="center", color=cor)
-    ax.plot(ks, fracoes, color=tema.TEXTO, lw=2, label="média de 30 redes")
+    ax.plot(ks, fracoes, color=tema.LINHA, lw=2, label="média de 30 redes")
     ax.axvline(1, color=tema.AMARELO, ls="--", label="⟨k⟩ = 1 (crítico)")
     ax.axvline(math.log(n), color=tema.VERDE, ls="--",
                label=f"⟨k⟩ = ln n = {math.log(n):.2f}")
     for _, a, reg in resultados:
         ax.scatter([a.k_teorico], [a.ordem_gigante / n], s=80, color=reg["cor"],
-                   edgecolors=tema.TEXTO, zorder=5,
+                   edgecolors=tema.LINHA, zorder=5,
                    label=f"{a.nome} (p = {a.p})")
     ax.set_ylim(-0.02, 1.1)
     tema.aplicar_tema(ax, f"Transição de fases de G(n,p), n = {n}",

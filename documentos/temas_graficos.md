@@ -38,6 +38,7 @@ Cada conceito mantém a mesma cor em todas as figuras onde aparece.
 | Eixos, unidades, legendas | `#666666` |
 | Grelha (secundária nos eixos logarítmicos) | `#e6e6e6` (`#f2f2f2`) |
 | Contornos | `#999999` |
+| Linhas neutras (curvas de referência, ligações tracejadas, contornos dos nós) | `#666666` a 50 % (`LINHA`) |
 | Fundo | `#ffffff` |
 
 ## Estilo
