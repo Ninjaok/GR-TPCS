@@ -17,6 +17,7 @@ Grava as figuras em figuras/ e imprime os resultados na consola.
 from __future__ import annotations
 
 import math
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -29,6 +30,9 @@ import networkx as nx
 import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import tema  # noqa: E402
 
 SEED = 42
 FIG_DIR = Path(__file__).resolve().parent / "figuras"
@@ -180,21 +184,19 @@ def exercicio_1() -> None:
     # efetiva seria 1-(1-p)^2 e o cruzamento passaria para:
     print(f"p_c com duas oportunidades de troca por aresta = {1 - math.sqrt(1 - pc):.3f}")
 
-    fig, ax = plt.subplots(figsize=(10, 6.2))
-    ax.axvspan(1e-3, 1e-1, color="#fab005", alpha=0.15, label="]10⁻³, 10⁻¹[")
-    ax.errorbar(PS, Dn.mean(1), yerr=Dn.std(1, ddof=1), fmt="o-", ms=5, lw=1.3,
-                capsize=2, color="#1c7ed6", label="distância  d(p)/d(0)")
-    ax.errorbar(PS, Cn.mean(1), yerr=Cn.std(1, ddof=1), fmt="s-", ms=5, lw=1.3,
-                capsize=2, color="#e8590c", label="aglomeração  cc(p)/cc(0)")
-    ax.axvline(pc, color="#2f9e44", ls="--", label=f"p_c ≈ {pc:.2f}")
-    ax.axvline(2 / (N1 * K1), color="#868e96", ls=":", label="1 atalho esperado")
-    ax.set(xscale="log", yscale="log", xlabel="p", ylabel="valor normalizado",
-           title=f"Pequenos mundos em G(n,k,p) de WS  (n = {N1}, k = {K1})")
-    ax.grid(alpha=0.25)
-    ax.legend(loc="lower left")
-    fig.tight_layout()
-    fig.savefig(FIG_DIR / "pequenos_mundos.png", dpi=140)
-    plt.close(fig)
+    fig, ax = plt.subplots(figsize=(10, 5.8))
+    ax.axvspan(1e-3, 1e-1, color=tema.AMARELO, alpha=0.12, label="]10⁻³, 10⁻¹[")
+    for dados, cor, marca, nome in [(Dn, tema.AZUL, "o", "distância d(p)/d(0)"),
+                                    (Cn, tema.LARANJA, "s", "aglomeração cc(p)/cc(0)")]:
+        ax.plot(PS, dados.mean(1), marca + "-", color=cor, ms=5, lw=1.4, label=nome)
+        ax.fill_between(PS, dados.min(1), dados.max(1), color=cor, alpha=0.18, lw=0)
+    ax.axvline(pc, color=tema.VERDE, ls="--", label=f"p_c ≈ {pc:.2f}")
+    ax.axvline(2 / (N1 * K1), color=tema.APOIO, ls=":", label="1 atalho esperado")
+    ax.set(xscale="log", yscale="log")
+    tema.aplicar_tema(ax, f"Pequenos mundos em G(n,k,p), n = {N1}, k = {K1}",
+                      "probabilidade p", "valor normalizado")
+    tema.nota(ax, f"Médias de {REALIZACOES} redes; a banda vai do mínimo ao máximo.")
+    tema.guardar(fig, FIG_DIR, "line_charts/01_pequenos_mundos.png")
 
 
 # --------------------------------------------------------------------------- #
@@ -215,12 +217,11 @@ def exercicio_2(repeticoes: int = 500) -> None:
           f"   cc = {cc_regular(K2):.3f}")
     print(f"ln(n)/ln(k) = {math.log(N2) / math.log(K2):.2f}   ln(n) = {math.log(N2):.2f}")
 
-    fig, axs = plt.subplots(2, 2, figsize=(11, 11))
-    fig2, axs2 = plt.subplots(1, 4, figsize=(15, 3.8), sharey=True)
-    print("\nRedes representadas na figura")
+    print("\nRedes representadas nas figuras")
     print(f"{'p':>6}{'trocas':>8}{'m':>6}{'conexa':>8}{'d':>8}{'diâm.':>7}"
           f"{'cc':>8}{'grau mín–máx':>14}")
-    for i, (p, ax, ax2) in enumerate(zip(PS2, axs.ravel(), axs2)):
+    siglas = ["p0", "p002", "p02", "p1"]
+    for i, (p, sigla) in enumerate(zip(PS2, siglas)):
         viz, trocas = gerar_ws(N2, K2, p, np.random.default_rng([SEED, i]))
         G = para_networkx(viz)
         conexa = nx.is_connected(G)
@@ -231,30 +232,26 @@ def exercicio_2(repeticoes: int = 500) -> None:
         print(f"{p:>6}{trocas:>8}{G.number_of_edges():>6}{'sim' if conexa else 'não':>8}"
               f"{d:>8.3f}{diam:>7}{cc:>8.3f}{f'{min(graus)}–{max(graus)}':>14}")
 
+        fig, ax = tema.figura_rede(f"p = {p}",
+                                   f"trocas: {trocas} · d = {d:.2f} · cc = {cc:.2f}")
         pos = nx.circular_layout(G)
-        # uma ligação é "nova" se une nós a mais de k/2 posições no círculo
+        # atalho: liga nós a mais de k/2 posições no círculo
         longe = [e for e in G.edges
                  if min(abs(e[0] - e[1]), N2 - abs(e[0] - e[1])) > K2 // 2]
-        perto = [e for e in G.edges if e not in set(longe)]
-        nx.draw_networkx_edges(G, pos, perto, ax=ax, edge_color="#868e96", width=0.9)
-        nx.draw_networkx_edges(G, pos, longe, ax=ax, edge_color="#e8590c", width=1.1)
-        nx.draw_networkx_nodes(G, pos, ax=ax, node_size=[22 * g for g in graus],
-                               node_color="#1c7ed6", edgecolors="white")
-        ax.set_title(f"p = {p}   (trocas: {trocas})\nd = {d:.2f}   cc = {cc:.2f}",
-                     fontweight="bold")
+        tema.arestas(G, pos, ax, [e for e in G.edges if e not in set(longe)])
+        if longe:
+            tema.arestas(G, pos, ax, longe, tema.LARANJA)
+        nx.draw_networkx_nodes(G, pos, ax=ax, node_size=[18 * g for g in graus],
+                               node_color=tema.CORES_P[p], edgecolors="white")
         ax.set_aspect("equal")
-        ax.axis("off")
+        tema.guardar(fig, FIG_DIR, f"redes/0{i + 2}_rede_{sigla}.png")
 
-        ks = np.arange(0, 15)
-        ax2.bar(ks, [graus.count(g) / N2 for g in ks], color="#1c7ed6")
-        ax2.set(title=f"p = {p}", xlabel="grau")
-    axs2[0].set_ylabel("fração de nós")
-    fig.suptitle("Redes de WS (laranja: atalhos)", fontsize=14)
-    fig.tight_layout()
-    fig.savefig(FIG_DIR / "redes_ws.png", dpi=130)
-    fig2.tight_layout()
-    fig2.savefig(FIG_DIR / "graus_ws.png", dpi=130)
-    plt.close("all")
+        fig, ax = plt.subplots(figsize=(6, 3.8))
+        ks = np.arange(0, 11)
+        ax.bar(ks, [graus.count(g) / N2 for g in ks], color=tema.CORES_P[p])
+        ax.set(xticks=ks, ylim=(0, 1.05))
+        tema.aplicar_tema(ax, f"Graus, p = {p}", "grau", "fração de nós", "y")
+        tema.guardar(fig, FIG_DIR, f"bar_charts/0{i + 6}_graus_{sigla}.png")
 
     print(f"\nMédias de {repeticoes} redes (± desvio-padrão)")
     print(f"{'p':>6}{'trocas':>8}{'d':>16}{'cc':>16}{'P(conexa)':>12}")

@@ -33,7 +33,7 @@ Após cada passo, a rede tem mais um nó e mais três arestas: 3, 6, 9, 12 e 15 
 
 Numeraram-se os nós por ordem de chegada. O programa corre o algoritmo de BA com sementes sucessivas até a execução coincidir com a figura, o que acontece com a semente 1797. Em seguida, a **mesma execução** prossegue até ao sexto passo.
 
-![Reprodução da figura e sexto passo](figuras/sequencia_ba.png)
+![Reprodução da figura e sexto passo](figuras/redes/01_sequencia_ba.png)
 
 | Passo | Nó novo | Liga a | Probabilidade desta escolha |
 |---|---|---|---|
@@ -67,7 +67,7 @@ São necessárias $12 - 6 = 6$ iterações, com 9 arestas cada, num total de 54.
 
 **Convenção adotada.** No início todos os graus são zero e as probabilidades do algoritmo não estão definidas (0/0). Nesses casos, a escolha é uniforme entre as opções disponíveis. Os graus são atualizados após cada aresta.
 
-![Iterações de t = 0 a t = 6](figuras/iteracoes.png)
+![Iterações de t = 0 a t = 6](figuras/redes/02_iteracoes.png)
 
 | $t$ | Nó novo | Liga a | Arestas internas |
 |---|---|---|---|
@@ -92,7 +92,12 @@ $$\frac{dk}{dt} \approx \frac{m(1+2a)k}{2m(1+a)t} = \beta \frac{k}{t}, \qquad \b
 
 Daqui resulta $\alpha = 1 + 1/\beta = 2.2$.
 
-![Distribuição dos graus na rede obtida e numa rede grande](figuras/distribuicao_graus.png)
+<table>
+  <tr>
+    <td width="50%"><img src="figuras/bar_charts/03_graus_rede_12.png" alt="Graus na rede de 12 nós" width="100%"></td>
+    <td width="50%"><img src="figuras/line_charts/04_graus_rede_grande.png" alt="Graus em redes com 10 000 nós" width="100%"></td>
+  </tr>
+</table>
 
 **Resultados na rede de 12 nós**
 
@@ -132,7 +137,7 @@ Em 500 redes geradas da mesma forma, a média é também 1.18.
 | 1000 | 2.63 | 2.70 | 1.93 | 180 |
 | 10 000 | 2.94 | 3.52 | 2.22 | 700 |
 
-![Crescimento da distância média](figuras/distancia_media.png)
+![Crescimento da distância média](figuras/line_charts/05_distancia_media.png)
 
 Quando $n$ é multiplicado por 10, a distância na rede de ER aumenta sempre cerca de 0.8, como se espera de $\ln n$. Na rede de BA generalizada, o aumento abranda de 0.61 para 0.31, o que é **compatível** com um crescimento inferior ao logarítmico. Com três tamanhos, isto apoia o resultado teórico, mas não o demonstra.
 

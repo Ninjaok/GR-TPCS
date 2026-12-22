@@ -16,6 +16,7 @@ Grava as figuras em figuras/ e imprime os resultados na consola.
 from __future__ import annotations
 
 import math
+import sys
 from itertools import combinations, permutations
 from pathlib import Path
 
@@ -28,6 +29,9 @@ import networkx as nx
 import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import tema  # noqa: E402
 
 SEED = 42
 FIG_DIR = Path(__file__).resolve().parent / "figuras"
@@ -58,6 +62,7 @@ def escolher_nos(G: nx.Graph, m: int, rng: np.random.Generator) -> list:
 # Nós pela ordem de chegada; posições e ligações lidas da figura do enunciado.
 POS = {1: (0, 0), 2: (1, 1), 3: (1.5, 0), 4: (0, 1), 5: (0.4, 1.5),
        6: (1.5, 1.5), 7: (1, 2), 8: (2.2, 1)}
+# cores dos nós tal como na figura do enunciado (8 é o nó do sexto passo)
 CORES = {1: "#e8906b", 2: "#ffff55", 3: "#a5a0f5", 4: "#c0ebf8", 5: "#b8901c",
          6: "#c6e65a", 7: "#f4a6c8", 8: "white"}
 FIGURA = {4: {1, 2, 3}, 5: {2, 3, 4}, 6: {2, 3, 5}, 7: {1, 2, 5}}
@@ -119,7 +124,8 @@ def exercicio_1() -> None:
         antigas = [e for e in G.edges
                    if set(e) not in [set(t) for t in tracejadas]]
         nx.draw_networkx_edges(G, POS, antigas, ax=ax, edge_color="#7f96c4", width=1.4)
-        nx.draw_networkx_edges(G, POS, tracejadas, ax=ax, style=":", width=1.6)
+        nx.draw_networkx_edges(G, POS, tracejadas, ax=ax, style=":", width=1.6,
+                               edge_color=tema.TEXTO)
         nx.draw_networkx_nodes(
             G, POS, ax=ax, node_size=190, edgecolors="black",
             node_color=["white" if v in novos else CORES[v] for v in G])
@@ -129,9 +135,10 @@ def exercicio_1() -> None:
         ax.axis("off")
     print(f"\nProbabilidade da sequência da figura (b)–(e): {prob_total:.5f}")
     print(f"Graus após o 6.º passo: {dict(G.degree())}   m = {G.number_of_edges()}")
+    fig.suptitle("Barabási–Albert com m = 3: figura do enunciado e sexto passo",
+                 fontsize=13.8, fontweight="bold")
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "sequencia_ba.png", dpi=130)
-    plt.close(fig)
+    tema.guardar(fig, FIG_DIR, "redes/01_sequencia_ba.png")
 
 
 # --------------------------------------------------------------------------- #
@@ -223,21 +230,21 @@ def desenhar_iteracoes(historico) -> None:
             novo, alvos, internas = historico[t - 1]
             novas = [(novo, u) for u in alvos]
             G.add_edges_from(novas + internas)
-        nx.draw_networkx_edges(G, pos, antigas, ax=ax, edge_color="#ced4da")
-        nx.draw_networkx_edges(G, pos, internas, ax=ax, edge_color="#1c7ed6", width=1.7)
-        nx.draw_networkx_edges(G, pos, novas, ax=ax, edge_color="#e8590c", width=2)
+        nx.draw_networkx_edges(G, pos, antigas, ax=ax, edge_color=tema.LIGACAO)
+        nx.draw_networkx_edges(G, pos, internas, ax=ax, edge_color=tema.AZUL, width=1.7)
+        nx.draw_networkx_edges(G, pos, novas, ax=ax, edge_color=tema.LARANJA, width=2)
         nx.draw_networkx_nodes(
             G, pos, ax=ax, node_size=[130 + 45 * G.degree(v) for v in G],
-            node_color=["#ffa94d" if v == novo else "#a5d8ff" for v in G],
+            node_color=["#f6b9a8" if v == novo else "#c4dbf7" for v in G],
             edgecolors="black")
         nx.draw_networkx_labels(G, pos, {v: v + 1 for v in G}, ax=ax, font_size=9)
         ax.set(xlim=(-1.25, 1.25), ylim=(-1.25, 1.25))
         ax.set_title(f"t = {t}   n = {len(G)}   arestas = {G.number_of_edges()}")
     fig.suptitle("BA generalizado, G(12,6,3) com a = 2   "
-                 "(laranja: 3 ligações do nó novo; azul: 6 ligações internas)")
+                 "(laranja: 3 ligações do nó novo; azul: 6 ligações internas)",
+                 fontsize=13.8, fontweight="bold")
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "iteracoes.png", dpi=120)
-    plt.close(fig)
+    tema.guardar(fig, FIG_DIR, "redes/02_iteracoes.png")
 
 
 def exercicio_2() -> None:
@@ -267,28 +274,25 @@ def exercicio_2() -> None:
         est, erro, usados = alfa_mle(todos, kmin)
         print(f"     graus >= {kmin:>2}: alfa = {est:.3f} ± {erro:.3f}  ({usados} nós)")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5))
+    fig, ax = plt.subplots(figsize=(6.4, 4.6))
     ks = np.arange(1, N)
-    ax1.bar(ks, [(graus == k).mean() for k in ks], color="#1c7ed6", label="rede obtida")
+    ax.bar(ks, [(graus == k).mean() for k in ks], color=tema.AZUL, label="rede obtida")
     teo = np.where(ks >= M, ks.astype(float) ** -alfa, 0)
-    ax1.plot(ks[ks >= M], (teo / teo.sum())[ks >= M], "o--", color="#e8590c",
-             label=f"lei de potência, α = {alfa:.1f} (3 ≤ k ≤ 11)")
-    ax1.set(title="G(12,6,3), a = 2", xlabel="grau k", ylabel="P[δ(v) = k]", xticks=ks,
-            ylim=(0, 0.55))
-    ax1.legend()
+    ax.plot(ks[ks >= M], (teo / teo.sum())[ks >= M], "o--", color=tema.LARANJA,
+            label=f"lei de potência, α = {alfa:.1f}")
+    ax.set(xticks=ks, ylim=(0, 0.45))
+    tema.aplicar_tema(ax, "Graus em G(12,6,3), a = 2", "grau k", "P[δ(v) = k]", "y")
+    tema.guardar(fig, FIG_DIR, "bar_charts/03_graus_rede_12.png")
+
+    fig, ax = plt.subplots(figsize=(6.4, 4.6))
     x = np.sort(todos)
-    ax2.loglog(x, 1 - np.arange(len(x)) / len(x), ".", ms=4, color="#1c7ed6",
-               label="3 redes com n = 10 000")
+    ax.loglog(x, 1 - np.arange(len(x)) / len(x), ".", ms=4, color=tema.AZUL,
+              label="3 redes com n = 10 000")
     ref = np.array([10, 1000.0])
-    ax2.loglog(ref, (todos >= 10).mean() * (ref / 10) ** (1 - alfa), "--",
-               color="#e8590c", label=f"declive 1 − α = {1 - alfa:.1f}")
-    ax2.set(title="Mesmo algoritmo, rede grande", xlabel="grau k", ylabel="P[δ(v) ≥ k]")
-    ax2.legend()
-    for ax in (ax1, ax2):
-        ax.grid(alpha=0.25)
-    fig.tight_layout()
-    fig.savefig(FIG_DIR / "distribuicao_graus.png", dpi=130)
-    plt.close(fig)
+    ax.loglog(ref, (todos >= 10).mean() * (ref / 10) ** (1 - alfa), "--",
+              color=tema.LARANJA, label=f"declive 1 − α = {1 - alfa:.1f}")
+    tema.aplicar_tema(ax, "Graus numa rede grande", "grau k", "P[δ(v) ≥ k]")
+    tema.guardar(fig, FIG_DIR, "line_charts/04_graus_rede_grande.png")
 
     def teorico(n):
         return math.log(math.log(n)) / math.log(alfa - 1)
@@ -316,15 +320,14 @@ def exercicio_2() -> None:
         print(f"{n:>8}{ba:>11.3f}{er:>20.3f}{math.log(math.log(n)):>10.3f}"
               f"{math.log(n):>8.2f}{teorico(n):>9.2f}{kmax:>11.0f}")
 
-    fig, ax = plt.subplots(figsize=(8, 5))
-    ax.semilogx(ns, d_er, "s-", color="#868e96", label="Erdős–Rényi (mesmo n e m)")
-    ax.semilogx(ns, d_ba, "o-", color="#1c7ed6", label="BA generalizado, a = 2")
-    ax.set(xlabel="n", ylabel="distância média", title="Crescimento da distância média")
-    ax.grid(alpha=0.25)
-    ax.legend()
-    fig.tight_layout()
-    fig.savefig(FIG_DIR / "distancia_media.png", dpi=130)
-    plt.close(fig)
+    fig, ax = plt.subplots(figsize=(8, 4.8))
+    ax.semilogx(ns, d_er, "s-", color=tema.CORES_MODELOS["ER"],
+                label="Erdős–Rényi (mesmo n e m)")
+    ax.semilogx(ns, d_ba, "o-", color=tema.CORES_MODELOS["BA"],
+                label="BA generalizado, a = 2")
+    tema.aplicar_tema(ax, "Crescimento da distância média", "número de nós n",
+                      "distância média")
+    tema.guardar(fig, FIG_DIR, "line_charts/05_distancia_media.png")
 
 
 if __name__ == "__main__":

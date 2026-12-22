@@ -35,7 +35,7 @@ Em termos físicos, a rede passa de uma estrutura ordenada, como um cristal com 
 
 **Sim.** Simularam-se 8 redes independentes para cada $p$. Os valores de referência são $d(0) = 312.97$ e $cc(0) = 0.7$.
 
-![Distância e aglomeração normalizadas em função de p](figuras/pequenos_mundos.png)
+![Distância e aglomeração normalizadas em função de p](figuras/line_charts/01_pequenos_mundos.png)
 
 | $p$ | Atalhos (média) | $d$ | $d(p)/d(0)$ | $cc(p)/cc(0)$ | $(1-p)^3$ |
 |---|---|---|---|---|---|
@@ -78,7 +78,16 @@ Em resumo, $p_c \approx 0.79$ com o algoritmo dos slides e $p_c \approx 0.5$ por
 
 ## Exercício 2 ($n = 40$, $k = 6$)
 
-![Redes de WS para p = 0, 0.02, 0.2 e 1](figuras/redes_ws.png)
+<table>
+  <tr>
+    <td width="50%"><img src="figuras/redes/02_rede_p0.png" alt="Rede de WS: p0" width="100%"></td>
+    <td width="50%"><img src="figuras/redes/03_rede_p002.png" alt="Rede de WS: p002" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="figuras/redes/04_rede_p02.png" alt="Rede de WS: p02" width="100%"></td>
+    <td width="50%"><img src="figuras/redes/05_rede_p1.png" alt="Rede de WS: p1" width="100%"></td>
+  </tr>
+</table>
 
 **Redes representadas**
 
@@ -98,7 +107,16 @@ Todas têm 120 arestas e são conexas. **Médias de 500 redes** (± desvio-padr�
 | 0.2 | 24.1 | 2.412 ± 0.069 | 0.353 ± 0.043 |
 | 1 | 120 | 2.183 ± 0.017 | 0.134 ± 0.023 |
 
-![Distribuição dos graus das quatro redes](figuras/graus_ws.png)
+<table>
+  <tr>
+    <td width="50%"><img src="figuras/bar_charts/06_graus_p0.png" alt="Graus na rede de WS: p0" width="100%"></td>
+    <td width="50%"><img src="figuras/bar_charts/07_graus_p002.png" alt="Graus na rede de WS: p002" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="figuras/bar_charts/08_graus_p02.png" alt="Graus na rede de WS: p02" width="100%"></td>
+    <td width="50%"><img src="figuras/bar_charts/09_graus_p1.png" alt="Graus na rede de WS: p1" width="100%"></td>
+  </tr>
+</table>
 
 **Caracterização**
 

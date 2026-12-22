@@ -32,6 +32,7 @@ Gera os gráficos em  figuras/  e imprime o relatório numérico na consola.
 from __future__ import annotations
 
 import math
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -43,6 +44,9 @@ import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
 from scipy.stats import binom, poisson
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import tema  # noqa: E402
 
 # --------------------------------------------------------------------------- #
 # Configuração
@@ -56,10 +60,10 @@ FIG_DIR = Path(__file__).resolve().parent / "figuras"
 # fase (ver justificação em classificar_regime / relatório).
 #   p_c = 1/n = 0.02 ;  ln(n)/n = ln(50)/50 ≈ 0.0782 ;  ln(50) ≈ 3.912
 REGIMES = [
-    {"nome": "Subcrítico",  "p": 0.01, "cor": "#6c757d"},   # <k> = 0.49
-    {"nome": "Crítico",     "p": 0.02, "cor": "#e8590c"},   # <k> = 0.98 ≈ 1
-    {"nome": "Supercrítico", "p": 0.05, "cor": "#1c7ed6"},  # <k> = 2.45
-    {"nome": "Conexo",      "p": 0.12, "cor": "#2f9e44"},   # <k> = 5.88 > ln(50)
+    {"nome": "Subcrítico",  "p": 0.01, "cor": tema.CORES_REGIMES["Subcrítico"]},   # <k> = 0.49
+    {"nome": "Crítico",     "p": 0.02, "cor": tema.CORES_REGIMES["Crítico"]},   # <k> = 0.98 ≈ 1
+    {"nome": "Supercrítico", "p": 0.05, "cor": tema.CORES_REGIMES["Supercrítico"]},  # <k> = 2.45
+    {"nome": "Conexo",      "p": 0.12, "cor": tema.CORES_REGIMES["Conexo"]},   # <k> = 5.88 > ln(50)
 ]
 
 
@@ -195,137 +199,78 @@ def analisar(G: nx.Graph, nome: str, p: float) -> Analise:
 
 
 # --------------------------------------------------------------------------- #
-# 4 — Gráficos
+# 4 — Gráficos (tema comum em tema.py)
 # --------------------------------------------------------------------------- #
-def plot_distribuicoes_graus(resultados: list[tuple[nx.Graph, Analise, dict]]) -> Path:
-    """2b — distribuição dos graus: histograma empírico + Bin(n-1,p) + Poisson(<k>)."""
-    fig, axs = plt.subplots(2, 2, figsize=(12, 9))
-    for ax, (G, a, reg) in zip(axs.ravel(), resultados):
-        n = G.number_of_nodes()
-        graus = np.array([d for _, d in G.degree()])
-        kmax = max(int(graus.max()), int(a.k_teorico) + 8, 6)
-        ks = np.arange(0, kmax + 1)
-
-        # empírico (frequência relativa = P(grau = k))
-        ax.hist(
-            graus, bins=np.arange(-0.5, kmax + 1.5, 1),
-            density=True, color=reg["cor"], alpha=0.55,
-            edgecolor="white", label="Empírico (realização)",
-        )
-        # teórico: binomial exata  Bin(n-1, p)
-        ax.plot(ks, binom.pmf(ks, n - 1, a.p), "o-", color="#862e9c",
-                lw=1.6, ms=4, label=f"Binomial Bin({n-1}, {a.p})")
-        # aproximação de Poisson com parâmetro <k>
-        ax.plot(ks, poisson.pmf(ks, a.k_teorico), "s--", color="#0c8599",
-                lw=1.4, ms=4, label=f"Poisson(⟨k⟩={a.k_teorico:.2f})")
-
-        ax.axvline(a.k_teorico, color="black", ls=":", lw=1,
-                   label=f"⟨k⟩ = {a.k_teorico:.2f}")
-        ax.set_title(f"{a.nome}  —  p = {a.p}", fontsize=12, fontweight="bold")
-        ax.set_xlabel("grau  k")
-        ax.set_ylabel("P(δ(v) = k)")
-        ax.legend(fontsize=8)
-        ax.grid(alpha=0.25)
-
-    fig.suptitle(
-        f"Distribuição dos graus de G(n,p) de Erdős–Rényi  (n = {N})",
-        fontsize=14, fontweight="bold",
-    )
-    fig.tight_layout(rect=(0, 0, 1, 0.97))
-    out = FIG_DIR / "distribuicao_graus.png"
-    fig.savefig(out, dpi=140)
-    plt.close(fig)
-    return out
+SIGLAS = ["subcritico", "critico", "supercritico", "conexo"]
 
 
-def plot_redes(resultados: list[tuple[nx.Graph, Analise, dict]]) -> Path:
-    """2a — visualização das 4 redes; a componente gigante aparece destacada."""
-    fig, axs = plt.subplots(2, 2, figsize=(12, 11))
-    for ax, (G, a, reg) in zip(axs.ravel(), resultados):
+def plot_redes(resultados) -> list[str]:
+    """2a — uma figura por regime; o maior aglomerado aparece destacado."""
+    nomes = []
+    for i, ((G, a, reg), sigla) in enumerate(zip(resultados, SIGLAS), start=1):
+        fig, ax = tema.figura_rede(
+            f"{a.nome}  (p = {a.p})",
+            f"⟨k⟩ = {a.k_teorico:.2f} · m = {a.m} · componentes: {a.n_componentes} · "
+            f"maior: {a.ordem_gigante}/{N}")
         pos = nx.spring_layout(G, seed=SEED, k=0.9)
         gigante = max(nx.connected_components(G), key=len)
-        cores = [reg["cor"] if v in gigante else "#ced4da" for v in G.nodes()]
-        nx.draw_networkx_edges(G, pos, ax=ax, alpha=0.4, width=0.8)
-        nx.draw_networkx_nodes(G, pos, ax=ax, node_color=cores,
-                               node_size=90, edgecolors="white", linewidths=0.5)
-        ax.set_title(
-            f"{a.nome}  (p = {a.p},  ⟨k⟩ = {a.k_teorico:.2f})\n"
-            f"m = {a.m} ligações · {a.n_componentes} componentes · "
-            f"maior = {a.ordem_gigante}/{N} nós",
-            fontsize=10.5, fontweight="bold",
-        )
-        ax.axis("off")
-
-    fig.suptitle(
-        f"Redes aleatórias G(n,p) de Erdős–Rényi nos 4 regimes  (n = {N})",
-        fontsize=14, fontweight="bold",
-    )
-    fig.tight_layout(rect=(0, 0, 1, 0.97))
-    out = FIG_DIR / "redes.png"
-    fig.savefig(out, dpi=140)
-    plt.close(fig)
-    return out
+        tema.arestas(G, pos, ax)
+        nx.draw_networkx_nodes(
+            G, pos, ax=ax, node_size=80, edgecolors="white", linewidths=0.5,
+            node_color=[reg["cor"] if v in gigante else tema.CONTORNO for v in G])
+        nomes.append(tema.guardar(fig, FIG_DIR, f"redes/0{i}_rede_{sigla}.png"))
+    return nomes
 
 
-def plot_transicao_fase(
-    n: int, resultados: list[tuple[nx.Graph, Analise, dict]]
-) -> Path:
-    """Curva da transição de fases: fração do maior cluster N_G/n vs ⟨k⟩.
+def plot_distribuicoes_graus(resultados) -> list[str]:
+    """2b — frequências empíricas, Bin(n-1, p) e Poisson(<k>), por regime."""
+    nomes = []
+    for i, ((G, a, reg), sigla) in enumerate(zip(resultados, SIGLAS), start=5):
+        graus = np.array([d for _, d in G.degree()])
+        ks = np.arange(0, max(int(graus.max()), int(a.k_teorico) + 6, 6) + 1)
+        fig, ax = plt.subplots(figsize=(6.4, 4.4))
+        ax.bar(ks, [(graus == k).mean() for k in ks], color=reg["cor"], alpha=0.55,
+               label="rede obtida")
+        ax.plot(ks, binom.pmf(ks, N - 1, a.p), "o-", color=tema.TEXTO, ms=4, lw=1.4,
+                label=f"Bin({N - 1}, {a.p})")
+        ax.plot(ks, poisson.pmf(ks, a.k_teorico), "s--", color=tema.LARANJA, ms=4,
+                lw=1.2, label=f"Poisson({a.k_teorico:.2f})")
+        tema.aplicar_tema(ax, f"Graus: {a.nome.lower()}", "grau k", "P[δ(v) = k]", "y")
+        nomes.append(tema.guardar(fig, FIG_DIR, f"bar_charts/0{i}_graus_{sigla}.png"))
+    return nomes
 
-    Reproduz a figura dos slides 38–42 e situa os 4 regimes escolhidos.
-    """
+
+def plot_transicao_fase(n: int, resultados) -> str:
+    """Fração do maior aglomerado em função de <k> (slides 38–42)."""
     rng = np.random.default_rng(SEED)
     ks = np.linspace(0.0, 8.0, 60)
     fracoes = []
     for k in ks:
-        p = k / (n - 1)
-        # média sobre várias realizações para suavizar a curva
         vals = []
         for _ in range(30):
-            G = nx.gnp_random_graph(n, p, seed=int(rng.integers(1e9)))
+            G = nx.gnp_random_graph(n, k / (n - 1), seed=int(rng.integers(1e9)))
             vals.append(len(max(nx.connected_components(G), key=len)) / n)
         fracoes.append(np.mean(vals))
 
-    fig, ax = plt.subplots(figsize=(10, 6))
-    ax.plot(ks, fracoes, "-", color="#364fc7", lw=2.2,
-            label="N_G / n  (média de 30 realizações)")
-    ax.axvline(1, color="#e8590c", ls="--", lw=1.4,
-               label="⟨k⟩ = 1  (ponto crítico, p_c = 1/n)")
-    ax.axvline(math.log(n), color="#2f9e44", ls="--", lw=1.4,
-               label=f"⟨k⟩ = ln(n) = {math.log(n):.2f}  (limiar de conexão)")
-
-    # bandas de fase
-    ax.axvspan(0, 1, color="#6c757d", alpha=0.10)
-    ax.axvspan(1, math.log(n), color="#fab005", alpha=0.12)
-    ax.axvspan(math.log(n), 8, color="#2f9e44", alpha=0.10)
-    ax.text(0.5, 0.92, "Subcrítico", ha="center", color="#495057")
-    ax.text((1 + math.log(n)) / 2, 0.92, "Supercrítico", ha="center", color="#b08900")
-    ax.text((math.log(n) + 8) / 2, 0.92, "Conexo", ha="center", color="#2b8a3e")
-
-    # os 4 pontos escolhidos no TPC
-    # (as mesmas realizações do relatório e das outras figuras)
+    fig, ax = plt.subplots(figsize=(10, 5.6))
+    faixas = [(0, 1, tema.ROXO, "Subcrítico"),
+              (1, math.log(n), tema.AZUL, "Supercrítico"),
+              (math.log(n), 8, tema.VERDE, "Conexo")]
+    for x0, x1, cor, texto in faixas:
+        ax.axvspan(x0, x1, color=cor, alpha=0.07)
+        ax.text((x0 + x1) / 2, 1.04, texto, ha="center", color=cor)
+    ax.plot(ks, fracoes, color=tema.TEXTO, lw=2, label="média de 30 redes")
+    ax.axvline(1, color=tema.AMARELO, ls="--", label="⟨k⟩ = 1 (crítico)")
+    ax.axvline(math.log(n), color=tema.VERDE, ls="--",
+               label=f"⟨k⟩ = ln n = {math.log(n):.2f}")
     for _, a, reg in resultados:
-        k, p = a.k_teorico, a.p
-        frac = a.ordem_gigante / n
-        ax.scatter([k], [frac], s=90, color=reg["cor"], zorder=5,
-                   edgecolors="black", linewidths=0.8)
-        ax.annotate(f"{reg['nome']}\n(p={p})", (k, frac),
-                    textcoords="offset points", xytext=(8, -20), fontsize=8)
-
-    ax.set_xlabel("grau médio  ⟨k⟩ = p·(n-1)")
-    ax.set_ylabel("fração de nós no maior aglomerado,  N_G / n")
-    ax.set_title(
-        f"Transição topológica (de fases) de G(n,p) de ER  (n = {n})",
-        fontsize=13, fontweight="bold",
-    )
-    ax.set_ylim(-0.02, 1.02)
-    ax.legend(loc="center right", fontsize=9)
-    ax.grid(alpha=0.25)
-    fig.tight_layout()
-    out = FIG_DIR / "transicao_fase.png"
-    fig.savefig(out, dpi=140)
-    plt.close(fig)
-    return out
+        ax.scatter([a.k_teorico], [a.ordem_gigante / n], s=80, color=reg["cor"],
+                   edgecolors=tema.TEXTO, zorder=5,
+                   label=f"{a.nome} (p = {a.p})")
+    ax.set_ylim(-0.02, 1.1)
+    tema.aplicar_tema(ax, f"Transição de fases de G(n,p), n = {n}",
+                      "grau médio ⟨k⟩ = p(n−1)", "fração no maior aglomerado")
+    return tema.guardar(fig, FIG_DIR, "line_charts/09_transicao_de_fases.png")
 
 
 # --------------------------------------------------------------------------- #
@@ -431,9 +376,9 @@ def main() -> None:
     imprimir_medias(N)
 
     print("\nA gerar figuras em:", FIG_DIR)
-    print("  •", plot_redes(resultados).name)
-    print("  •", plot_distribuicoes_graus(resultados).name)
-    print("  •", plot_transicao_fase(N, resultados).name)
+    for nome in (plot_redes(resultados) + plot_distribuicoes_graus(resultados)
+                 + [plot_transicao_fase(N, resultados)]):
+        print("  •", nome)
     print("\nConcluído.")
 
 

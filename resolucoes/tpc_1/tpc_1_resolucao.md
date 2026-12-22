@@ -6,7 +6,7 @@ Exercício 1 — Redes aleatórias $G(n,p)$ de Erdős–Rényi (ER), com $n = 50
 > Enunciado: [tpc_1.md](../../documentos/enunciados/tpc_1.md)
 > Código: [`tpc_1_resolucao.py`](tpc_1_resolucao.py) · correr com `python tpc_1_resolucao.py` (ver [Como correr](#como-correr))
 
-Toda a resolução segue o slide da UC **`07-Redes-Aleatorias.pdf`**. As contas foram
+Toda a resolução segue o slide da UC **`07-Redes-Aleatorias.pdf`**. O estilo das figuras segue o [tema comum](../../documentos/temas_graficos.md). As contas foram
 feitas em Python (NetworkX + NumPy + SciPy) com semente fixa (`SEED = 42`), por isso
 **as figuras e os números deste documento são reprodutíveis**.
 
@@ -45,7 +45,16 @@ $p$ de modo a que $\langle k\rangle = p(n-1)$ caia claramente em cada regime:
 | **Supercrítico** | 0.05 | 2.45 | $\langle k\rangle>1$ e $p_c<p<\ln(n)/n$ |
 | **Conexo** | 0.12 | 5.88 | $\langle k\rangle>\ln(n)$ e $p>\ln(n)/n$ |
 
-![Redes nos 4 regimes](figuras/redes.png)
+<table>
+  <tr>
+    <td width="50%"><img src="figuras/redes/01_rede_subcritico.png" alt="Rede: subcritico" width="100%"></td>
+    <td width="50%"><img src="figuras/redes/02_rede_critico.png" alt="Rede: critico" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="figuras/redes/03_rede_supercritico.png" alt="Rede: supercritico" width="100%"></td>
+    <td width="50%"><img src="figuras/redes/04_rede_conexo.png" alt="Rede: conexo" width="100%"></td>
+  </tr>
+</table>
 
 Vê-se a passagem de **nós isolados + pequenas árvores** (subcrítico) → aparecimento do
 **aglomerado gigante** (crítico/supercrítico) → **rede totalmente ligada** (conexo).
@@ -78,9 +87,9 @@ Os valores empíricos **confirmam a teoria dos slides 39–42**:
 A curva da **transição de fases** (fração $N_\mathcal{G}/n$ em função de $\langle k\rangle$,
 reproduzindo o slide 38) situa os quatro pontos escolhidos:
 
-![Transição de fases](figuras/transicao_fase.png)
+![Transição de fases](figuras/line_charts/09_transicao_de_fases.png)
 
-O "salto" da componente gigante dá-se em $\langle k\rangle=1$ (linha laranja) e a
+O "salto" da componente gigante dá-se em $\langle k\rangle=1$ (linha amarela) e a
 saturação ($N_\mathcal{G}/n\to 1$) a partir de $\langle k\rangle=\ln n$ (linha verde).
 
 ### 2b) Distribuição dos graus
@@ -88,7 +97,16 @@ saturação ($N_\mathcal{G}/n\to 1$) a partir de $\langle k\rangle=\ln n$ (linha
 A distribuição dos graus segue uma **binomial** $\text{Bin}(n-1, p)$ (slide 22) e é bem
 aproximada pela **Poisson**$(\langle k\rangle)$ quando $p$ é pequeno (slides 33–36).
 
-![Distribuição dos graus](figuras/distribuicao_graus.png)
+<table>
+  <tr>
+    <td width="50%"><img src="figuras/bar_charts/05_graus_subcritico.png" alt="Distribuição dos graus: subcritico" width="100%"></td>
+    <td width="50%"><img src="figuras/bar_charts/06_graus_critico.png" alt="Distribuição dos graus: critico" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="figuras/bar_charts/07_graus_supercritico.png" alt="Distribuição dos graus: supercritico" width="100%"></td>
+    <td width="50%"><img src="figuras/bar_charts/08_graus_conexo.png" alt="Distribuição dos graus: conexo" width="100%"></td>
+  </tr>
+</table>
 
 **Conclusões:**
 
@@ -97,9 +115,9 @@ aproximada pela **Poisson**$(\langle k\rangle)$ quando $p$ é pequeno (slides 33
   praticamente **indistinguíveis** — é a aproximação binomial→Poisson da matéria.
 - No regime **conexo** ($p=0.12$ já não é pequeno) nota-se a binomial e a Poisson a
   **separarem-se** ligeiramente: a condição $np<5$ da aproximação deixa de valer.
-- Em todos os casos a maioria dos nós tem grau numa pequena vizinhança de $\langle k\rangle$
-  (linha a tracejado), tanto mais estreita quanto maior é $n$ — coerente com
-  $\sigma_k/\langle k\rangle \approx 1/\sqrt{n-1}$ (slide 23).
+- Em todos os casos os graus concentram-se à volta de $\langle k\rangle$, sem nós de grau muito
+  elevado. O desvio-padrão é $\sigma_k=\sqrt{(n-1)p(1-p)}$, e a dispersão relativa
+  $\sigma_k/\langle k\rangle\approx 1/\sqrt{\langle k\rangle}$ diminui quando o grau médio aumenta.
 
 ### 2c) Comprimento médio de caminhos
 
