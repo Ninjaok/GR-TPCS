@@ -96,11 +96,11 @@ To build and compare the three classic random network models, measuring in each 
 GR-TPCS/
 ├── docs/
 │   ├── assignments/      assignments (English Markdown, original PDF)
+│   ├── theme.py          shared plot theme
 │   └── plot_theme.md     colours and style of the figures
 ├── solutions/
 │   └── homework_N/       solution (.md, .pdf, .py), theory.md, figures/
 ├── tests/                checks of the algorithms
-├── theme.py              shared plot theme
 └── requirements.txt
 ```
 
@@ -172,4 +172,4 @@ The theoretical formulas are mostly results for large networks. They work well i
 
 The code, texts and figures of the solutions are under the [MIT license](LICENSE).
 
-The MIT license does not cover third-party material included in the repository: the **ISEL logo** and the **homework assignments**, with their translations and figures (`docs/`), belong to their respective owners.
+The MIT license does not cover third-party material included in the repository: the **ISEL logo** and the **homework assignments**, with their translations and figures (in `docs/assignments/` and `docs/logo/`), belong to their respective owners.

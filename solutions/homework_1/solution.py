@@ -30,7 +30,7 @@ import networkx as nx
 import numpy as np
 from scipy.stats import binom, poisson
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "docs"))
 import theme  # noqa: E402
 
 N = 50

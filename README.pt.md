@@ -115,12 +115,12 @@ Construir e comparar os três modelos clássicos de redes aleatórias, medindo e
 GR-TPCS/
 ├── docs/
 │   ├── assignments/      enunciados (Markdown em EN e PT, PDF original)
+│   ├── theme.py          tema comum dos gráficos
+│   ├── theme_pt.py       tradução das figuras
 │   └── plot_theme.pt.md  cores e estilo das figuras
 ├── solutions/
 │   └── homework_N/       relatório (.md, .pdf), teoria, solution.py, figures/, figures_pt/
 ├── tests/                verificação dos algoritmos
-├── theme.py              tema comum dos gráficos
-├── theme_pt.py           tradução das figuras
 └── requirements.txt
 ```
 
@@ -192,4 +192,4 @@ As fórmulas teóricas são, em geral, resultados para redes grandes. Funcionam 
 
 O código, os textos e as figuras das resoluções estão sob a [licença MIT](LICENSE).
 
-A licença MIT não abrange os materiais de terceiros incluídos no repositório: o **logótipo do ISEL** e os **enunciados dos TPC**, com as respetivas transcrições e figuras (`docs/`), pertencem aos respetivos titulares.
+A licença MIT não abrange os materiais de terceiros incluídos no repositório: o **logótipo do ISEL** e os **enunciados dos TPC**, com as respetivas transcrições e figuras (em `docs/assignments/` e `docs/logo/`), pertencem aos respetivos titulares.

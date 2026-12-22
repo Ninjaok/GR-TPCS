@@ -2,7 +2,7 @@
 
 [Português](plot_theme.pt.md)
 
-Standard colours and style for the figures of the three homework sets. The theme lives in [`theme.py`](../theme.py) and is used by the three scripts. It follows the theme of the [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1/blob/main/figures/temas_graficos.md) project, with the same palette.
+Standard colours and style for the figures of the three homework sets. The theme lives in [`theme.py`](theme.py) and is used by the three scripts. It follows the theme of the [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1/blob/main/figures/temas_graficos.md) project, with the same palette.
 
 ## Palette
 

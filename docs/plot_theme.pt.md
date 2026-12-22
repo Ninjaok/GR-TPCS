@@ -2,7 +2,7 @@
 
 [English](plot_theme.md)
 
-Cores e estilo padronizados para as figuras dos três TPC. O tema está em [`theme.py`](../theme.py) e é usado pelos três scripts. Segue o tema do projeto [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1/blob/main/figures/temas_graficos.md), com a mesma paleta.
+Cores e estilo padronizados para as figuras dos três TPC. O tema está em [`theme.py`](theme.py) e é usado pelos três scripts. Segue o tema do projeto [MMIA-projeto-1](https://github.com/Ninjaok/MMIA-projeto-1/blob/main/figures/temas_graficos.md), com a mesma paleta.
 
 ## Paleta
 
