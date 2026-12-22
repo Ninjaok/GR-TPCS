@@ -1,5 +1,7 @@
 # Homework assignments
 
+[Português](README.pt.md)
+
 Homework sets of **Graphs and Networks**, MSc in Applied Mathematics for Industry (ISEL).
 
 | Homework | Topic | English | Original (Portuguese) |

@@ -1,31 +1,16 @@
 # Homework 3: Graphs and Networks · Solution (Python)
 
+[Português](solution.pt.md)
+
 **MSc in Applied Mathematics for Industry, ISEL**
 Exercises 1 and 2: scale-free networks, Barabási–Albert (BA) and Dorogovtsev–Mendes.
 
 > Assignment: [homework_3.md](../../docs/assignments/homework_3.md)
+> Theory and formulas: [theory.md](theory.md)
 > Code: [`solution.py`](solution.py) · run with `python solution.py` (see [How to run](#how-to-run))
+> PDF version: [solution.pdf](solution.pdf)
 
 The whole solution follows the course slides **`09-Redes-Livres-de-Escala.pdf`** (in Portuguese). Computations were done in Python (NetworkX + NumPy + SciPy) with fixed seeds, so **the figures and numbers here are reproducible**. Figures follow the [shared theme](../../docs/plot_theme.md).
-
----
-
-## Formulas used (slide 09)
-
-| Quantity | Formula | Slide |
-|---|---|---|
-| Preferential attachment | $P_t[u] = \delta_t(u) / \sum_w \delta_t(w)$ | 19 |
-| Power law | $P[\delta(v)=k] = c k^{-\alpha}$ | 5 |
-| Expected maximum degree | $k_{max} \cong k_{min} n^{1/(\alpha-1)}$ | 15 |
-| Exponent of generalised BA | $\alpha = 2 + \frac{1}{1+2a}$ | 26 |
-| Clustering (estimate) | $cc \cong (\ln n)^2 / n$ | 29 |
-| Mean distance, $2 < \alpha < 3$ | $\overline{d} \cong \ln(\ln n) / \ln(\alpha-1)$ | 34 |
-
-| Exponent | Mean distance | Name |
-|---|---|---|
-| $2 < \alpha < 3$ | $\sim \ln(\ln n)$ | ultra-small worlds |
-| $\alpha = 3$ | $\sim \ln n / \ln(\ln n)$ | classic BA |
-| $\alpha > 3$ | $\sim \ln n$ | small worlds |
 
 ---
 
@@ -109,12 +94,6 @@ That is 6 iterations of 9 edges each, **54** in total.
 It is a **power law** with parameter
 
 $$\alpha = 2 + \frac{1}{1+2a} = 2 + \frac{1}{5} = 2.2$$
-
-**Where this value comes from.** At each time $m(1+a)$ edges arrive, so the sum of degrees is about $2m(1+a)t$. A node of degree $k$ can receive edges from the new node and from the internal ones:
-
-$$\frac{dk}{dt} \approx \frac{m(1+2a) k}{2m(1+a) t} = \beta \frac{k}{t}, \qquad \beta = \frac{1+2a}{2(1+a)} = \frac{5}{6}$$
-
-and therefore $\alpha = 1 + 1/\beta = 2.2$ ✔
 
 <table>
   <tr>
@@ -210,3 +189,12 @@ python solutions/homework_3/solution.py
 ```
 
 The program prints the numeric report and saves the figures in `figures/`.
+
+---
+
+## References
+
+1. **Barabási, A.-L. and Albert, R.** (1999). Emergence of scaling in random networks. *Science*, 286(5439), 509-512.
+2. **Dorogovtsev, S. N. and Mendes, J. F. F.** (2000). Scaling behaviour of developing and decaying networks. *Europhysics Letters*, 52(1), 33-39.
+3. **Hagberg, A. A., Schult, D. A. and Swart, P. J.** (2008). Exploring network structure, dynamics, and function using NetworkX. *Proceedings of the 7th Python in Science Conference (SciPy 2008)*, 11-15.
+4. **Rocha, J. L. and Carvalho, S.** *Grafos e Redes*: lecture slides, chapter 09 (scale-free networks, in Portuguese). ISEL, Department of Mathematics.

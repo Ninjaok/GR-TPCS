@@ -13,6 +13,12 @@
 **Course:** [Graphs and Networks (Grafos e Redes)](https://www.isel.pt/mmai/grafos-e-redes)  
 **Lecturers:** J. Leonel Rocha and Sónia Carvalho  
 
+---
+
+<p align="center">
+  <b>English</b><img src="docs/logo/spacer.png" alt="" width="15%" height="1"><a href="README.pt.md">Portuguese</a>
+</p>
+
 ## Contents
 
 1. [Author](#author)
@@ -40,7 +46,7 @@ Random Graphs; Erdős–Rényi; Watts–Strogatz; Small World; Barabási–Alber
 
 ## Description
 
-This repository contains the assignments and solutions of the three homework sets (TPC) of Graphs and Networks. Each solution has a report with the theory, the results and their interpretation, and a Python script that produces every figure and number shown.
+This repository contains the assignments and solutions of the three homework sets (TPC) of Graphs and Networks. Each solution has a report with the results and their interpretation (Markdown and PDF), a separate theory file, and a Python script that produces every figure and number shown.
 
 ## How to Run
 
@@ -92,7 +98,7 @@ GR-TPCS/
 │   ├── assignments/      assignments (English Markdown, original PDF)
 │   └── plot_theme.md     colours and style of the figures
 ├── solutions/
-│   └── homework_N/       solution.md, solution.py, figures/
+│   └── homework_N/       solution (.md, .pdf, .py), theory.md, figures/
 ├── tests/                checks of the algorithms
 ├── theme.py              shared plot theme
 └── requirements.txt
@@ -104,9 +110,9 @@ Tests run from the root with `python -m unittest discover tests`. The figure sty
 
 | Homework | Model | Assignment | Solution | Code |
 | :---: | --- | --- | --- | --- |
-| 1 | Erdős–Rényi, $G_{(n,p)}$ | [English](docs/assignments/homework_1.md) · [PDF](docs/assignments/homework_1.pdf) | [Report](solutions/homework_1/solution.md) | [Python](solutions/homework_1/solution.py) |
-| 2 | Watts–Strogatz, $G_{(n,k,p)}$ | [English](docs/assignments/homework_2.md) · [PDF](docs/assignments/homework_2.pdf) | [Report](solutions/homework_2/solution.md) | [Python](solutions/homework_2/solution.py) |
-| 3 | Barabási–Albert, $G_{(n,n_0,m)}$ | [English](docs/assignments/homework_3.md) · [PDF](docs/assignments/homework_3.pdf) | [Report](solutions/homework_3/solution.md) | [Python](solutions/homework_3/solution.py) |
+| 1 | Erdős–Rényi, $G_{(n,p)}$ | [English](docs/assignments/homework_1.md) · [PDF](docs/assignments/homework_1.pdf) | [Report](solutions/homework_1/solution.md) · [PDF](solutions/homework_1/solution.pdf) · [Theory](solutions/homework_1/theory.md) | [Python](solutions/homework_1/solution.py) |
+| 2 | Watts–Strogatz, $G_{(n,k,p)}$ | [English](docs/assignments/homework_2.md) · [PDF](docs/assignments/homework_2.pdf) | [Report](solutions/homework_2/solution.md) · [PDF](solutions/homework_2/solution.pdf) · [Theory](solutions/homework_2/theory.md) | [Python](solutions/homework_2/solution.py) |
+| 3 | Barabási–Albert, $G_{(n,n_0,m)}$ | [English](docs/assignments/homework_3.md) · [PDF](docs/assignments/homework_3.pdf) | [Report](solutions/homework_3/solution.md) · [PDF](solutions/homework_3/solution.pdf) · [Theory](solutions/homework_3/theory.md) | [Python](solutions/homework_3/solution.py) |
 
 ## Homework 1: Erdős–Rényi networks
 

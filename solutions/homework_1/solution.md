@@ -1,29 +1,16 @@
 # Homework 1: Graphs and Networks · Solution (Python)
 
+[Português](solution.pt.md)
+
 **MSc in Applied Mathematics for Industry, ISEL**
 Exercise 1: Erdős–Rényi (ER) random networks $G(n,p)$, with $n = 50$ nodes.
 
 > Assignment: [homework_1.md](../../docs/assignments/homework_1.md)
+> Theory and formulas: [theory.md](theory.md)
 > Code: [`solution.py`](solution.py) · run with `python solution.py` (see [How to run](#how-to-run))
+> PDF version: [solution.pdf](solution.pdf)
 
 The whole solution follows the course slides **`07-Redes-Aleatorias.pdf`** (in Portuguese). Computations were done in Python (NetworkX + NumPy + SciPy) with a fixed seed (`SEED = 42`), so **the figures and numbers here are reproducible**. Figures follow the [shared theme](../../docs/plot_theme.md).
-
----
-
-## Formulas used (slide 07)
-
-For an ER network $G(n,p)$ with $n$ nodes and link probability $p$, let $N=\binom{n}{2}=\frac{n(n-1)}{2}$:
-
-| Quantity | Formula | Slide |
-|---|---|---|
-| Expected number of edges | $\langle m\rangle = N p$ | 20 |
-| Mean degree | $\langle k\rangle = p (n-1)$ | 22 |
-| Degree distribution | $\mathbb{P}[\delta(v)=k]=\binom{n-1}{k}p^k(1-p)^{n-1-k} \approx \text{Poisson}(\langle k\rangle)$ | 22, 34 |
-| Mean path length | $\overline{d}\cong \dfrac{\ln n}{\ln\langle k\rangle}$ | 25 |
-| Clustering coefficient | $cc\big(G_{(n,p)}\big)=p\cong \dfrac{\langle k\rangle}{n}$ | 28 |
-| Density | $\rho=\dfrac{2m}{n(n-1)}$ | 24 |
-
-**Phase thresholds** (slides 38–42), with critical probability $p_c = 1/n$. For $n=50$: $p_c = 0.0200$, $\ln(n)/n \approx 0.0782$, $\ln(n)\approx 3.912$.
 
 ---
 
@@ -172,3 +159,11 @@ python solutions/homework_1/solution.py
 ```
 
 The program prints the numeric report and saves the figures in `figures/`.
+
+---
+
+## References
+
+1. **Erdős, P. and Rényi, A.** (1959). On random graphs I. *Publicationes Mathematicae Debrecen*, 6, 290-297.
+2. **Hagberg, A. A., Schult, D. A. and Swart, P. J.** (2008). Exploring network structure, dynamics, and function using NetworkX. *Proceedings of the 7th Python in Science Conference (SciPy 2008)*, 11-15.
+3. **Rocha, J. L. and Carvalho, S.** *Grafos e Redes*: lecture slides, chapter 07 (random networks, in Portuguese). ISEL, Department of Mathematics.

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import matplotlib
@@ -74,8 +75,16 @@ def draw_edges(G, pos, ax, edge_list=None, color=EDGE, width=1.0, style="solid")
 
 
 def save(figure, folder: Path, name: str) -> str:
-    """Saves a PNG (150 dpi) to folder/name and closes the figure."""
-    path = Path(folder) / name
+    """Saves a PNG (150 dpi) to folder/name and closes the figure.
+
+    With PLOT_LANG=pt the texts are translated and saved in figures_pt/.
+    """
+    folder = Path(folder)
+    if os.environ.get("PLOT_LANG") == "pt":
+        import theme_pt
+        theme_pt.translate(figure)
+        folder = folder.with_name(folder.name + "_pt")
+    path = folder / name
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(figure)

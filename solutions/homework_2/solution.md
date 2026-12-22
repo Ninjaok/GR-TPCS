@@ -1,36 +1,16 @@
 # Homework 2: Graphs and Networks · Solution (Python)
 
+[Português](solution.pt.md)
+
 **MSc in Applied Mathematics for Industry, ISEL**
 Exercises 1 and 2: Watts–Strogatz (WS) random networks $G_{(n,k,p)}$.
 
 > Assignment: [homework_2.md](../../docs/assignments/homework_2.md)
+> Theory and formulas: [theory.md](theory.md)
 > Code: [`solution.py`](solution.py) · run with `python solution.py` (see [How to run](#how-to-run))
+> PDF version: [solution.pdf](solution.pdf)
 
 The whole solution follows the course slides **`08-Small-World.pdf`** (in Portuguese). Computations were done in Python (NetworkX + NumPy + SciPy) with a fixed seed (`SEED = 42`), so **the figures and numbers here are reproducible**. Figures follow the [shared theme](../../docs/plot_theme.md).
-
----
-
-## Formulas used (slide 08)
-
-Let $K = k/2$ be the number of neighbours on each side of the ring.
-
-| Quantity | Formula | Slide |
-|---|---|---|
-| Number of edges (does not change with $p$) | $m = \frac{nk}{2}$ | 13 |
-| Expected number of rewired edges | $\frac{nk}{2} p$ | 13 |
-| Mean distance, regular network | $\overline{d}(0) = \frac{n+2K-1}{4K}$ | 19 |
-| Clustering, regular network | $cc(0) = \frac{3(K-1)}{2(2K-1)}$ | 18 |
-| Mean distance, random network | $\overline{d}(1) \cong \frac{\ln n}{\ln k}$ | 20 |
-| Clustering, random network | $cc(1) \cong \frac{k}{n}$ | 20 |
-| Crossing point | $p_c$ : $\overline{d}(p)/\overline{d}(0) = cc(p)/cc(0)$ | 22 |
-
-> **On notation.** Slides 18 to 20 write these formulas with $k$, but the examples on the same slides only agree with $K = k/2$: for $k = 4$ one gets $cc = 1/2$ with $K = 2$. The exact computation in Python confirms this reading.
-
-**Algorithm (slide 13)**
-
-1. **Step 1:** place the $n$ nodes on a ring and link each to its $K$ neighbours on each side.
-2. **Step 2:** for each edge $\{u,v\}$, draw $r \sim U(0,1)$; if $r < p$, replace it by $\{u,w\}$, with $w$ chosen at random, without self-loops or repeated edges.
-3. **Step 3:** stop when every edge has been considered once (function `generate_ws`).
 
 ---
 
@@ -80,7 +60,7 @@ Then **8 independent networks** were simulated for each of 31 values of $p$:
 | 0.5 | 39,960 | 3.76 | 0.012 | 0.128 | 0.125 |
 | 1 | 80,000 | 3.64 | 0.012 | 0.002 | 0 |
 
-**Justification** (definition on slide 22): there is an interval $]p_1, p_2[$, with $p_2 < p_c$, where
+**Justification** (definition on slide 22): there is an interval $]p_1, p_2[$, with $p_2 < p_c$ (the point where the two curves cross), where
 
 - the distance **falls**: from 27.7 to 4.8 steps, already near the 3.64 of the random network ✔
 - clustering stays **high**: between 73% and 99.7% of the regular value ✔
@@ -161,7 +141,7 @@ We go from a **single degree** ($p = 0$) to an increasingly spread distribution 
 
 ### 2.3 Characterisation of each network
 
-- **$p = 0$, regular network.** Every node has degree 6. $cc = 0.6$ as predicted ($K = 3$) ✔ and $\overline{d} = 3.77$ is near the theoretical 3.75 ✔. **Not a small world.**
+- **$p = 0$, regular network.** Every node has degree 6. $cc = 0.6$ as predicted ($K = k/2 = 3$ neighbours on each side) ✔ and $\overline{d} = 3.77$ is near the theoretical 3.75 ✔. **Not a small world.**
 - **$p = 0.02$, almost regular.** On average clustering falls 5% and distance 13%. A single shortcut already shows.
 - **$p = 0.2$, small world.** $\overline{d} = 2.41$ is near the random network (2.18) and $cc = 0.35$ is still 2.6 times larger. **The best trade-off of the four.**
 - **$p = 1$, random network.** $\overline{d}$ approaches $\ln n / \ln k = 2.06$ ✔ and $cc = 0.134$ is of the order of $k/n = 0.15$ ✔.
@@ -194,3 +174,11 @@ python solutions/homework_2/solution.py
 ```
 
 The program prints the numeric report and saves the figures in `figures/`.
+
+---
+
+## References
+
+1. **Hagberg, A. A., Schult, D. A. and Swart, P. J.** (2008). Exploring network structure, dynamics, and function using NetworkX. *Proceedings of the 7th Python in Science Conference (SciPy 2008)*, 11-15.
+2. **Rocha, J. L. and Carvalho, S.** *Grafos e Redes*: lecture slides, chapter 08 (small worlds, in Portuguese). ISEL, Department of Mathematics.
+3. **Watts, D. J. and Strogatz, S. H.** (1998). Collective dynamics of small-world networks. *Nature*, 393, 440-442.

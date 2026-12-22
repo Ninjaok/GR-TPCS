@@ -1,5 +1,7 @@
 # Homework 3
 
+[Português](homework_3.pt.md)
+
 [Original PDF](homework_3.pdf) · [All assignments](README.md)
 
 ## Exercise 1
