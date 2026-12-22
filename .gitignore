@@ -1,13 +1,13 @@
-# Sistema
+# System
 .DS_Store
 Thumbs.db
 
-# Editores
+# Editors
 .idea/
 .vscode/
 *.swp
 
-# Segredos e configuração local
+# Secrets and local settings
 .env
 .env.*
 !.env.example
@@ -15,7 +15,7 @@ Thumbs.db
 *.key
 .claude/settings.local.json
 
-# Dependências e builds
+# Dependencies and builds
 node_modules/
 dist/
 build/

@@ -1,4 +1,4 @@
-# Dependências das resoluções (testado com Python 3.9)
+# Dependencies of the solutions (tested with Python 3.9)
 networkx>=3.0
 numpy>=1.24
 matplotlib>=3.6

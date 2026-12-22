@@ -1,0 +1,18 @@
+# Homework solutions
+
+| Homework | Topic | Assignment | Report | Code |
+|---|---|---|---|---|
+| 1 | Erdős–Rényi networks | [assignment](../docs/assignments/homework_1.md) | [report](homework_1/solution.md) | [Python](homework_1/solution.py) |
+| 2 | Watts–Strogatz and small worlds | [assignment](../docs/assignments/homework_2.md) | [report](homework_2/solution.md) | [Python](homework_2/solution.py) |
+| 3 | Barabási–Albert and Dorogovtsev–Mendes | [assignment](../docs/assignments/homework_3.md) | [report](homework_3/solution.md) | [Python](homework_3/solution.py) |
+
+## How to run
+
+```bash
+# from the repository root
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python solutions/homework_1/solution.py   # same for homework_2 and homework_3
+```
+
+Seeds are fixed, so results are reproducible with the same library versions.

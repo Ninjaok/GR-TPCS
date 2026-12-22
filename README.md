@@ -1,54 +1,52 @@
-# GR - Grafos e Redes
+# GN - Graphs and Networks
 
 <p align="center">
-  <img src="documentos/logo/logo_isel.png" alt="Logótipo do ISEL" width="100%">
+  <img src="docs/logo/logo_isel.png" alt="ISEL logo" width="100%">
 </p>
 
 ---
 
-**Instituição:** [Instituto Politécnico de Lisboa](https://www.ipl.pt/)  
-**Faculdade:** [ISEL - Instituto Superior de Engenharia de Lisboa](https://www.isel.pt/)  
-**Repositório:** [GR-TPCS](https://github.com/Ninjaok/GR-TPCS)  
-**Curso:** [Mestrado em Matemática Aplicada para a Indústria](https://www.isel.pt/curso/mestrado/mestrado-em-matematica-aplicada-para-industria)  
-**Unidade Curricular:** [GR - Grafos e Redes](https://www.isel.pt/mmai/grafos-e-redes)  
-**Professores:** J. Leonel Rocha e Sónia Carvalho  
+**Institution:** [Instituto Politécnico de Lisboa](https://www.ipl.pt/)  
+**School:** [ISEL - Instituto Superior de Engenharia de Lisboa](https://www.isel.pt/)  
+**Repository:** [GR-TPCS](https://github.com/Ninjaok/GR-TPCS)  
+**Degree:** [MSc in Applied Mathematics for Industry](https://www.isel.pt/curso/mestrado/mestrado-em-matematica-aplicada-para-industria)  
+**Course:** [Graphs and Networks (Grafos e Redes)](https://www.isel.pt/mmai/grafos-e-redes)  
+**Lecturers:** J. Leonel Rocha and Sónia Carvalho  
 
-## Índice
+## Contents
 
-1. [Autor](#autor)
-2. [Palavras-Chave](#palavras-chave)
-3. [Descrição](#descrição)
-4. [Como Executar o Projeto](#como-executar-o-projeto)
-   - [Windows](#windows)
-   - [Linux / macOS](#linux--macos)
-5. [Objetivo](#objetivo)
-   - [Programa da unidade curricular](#programa-da-unidade-curricular)
-   - [Estrutura do repositório](#estrutura-do-repositório)
-6. [Enunciados e resoluções](#enunciados-e-resoluções)
-7. [TPC 1: redes de Erdős–Rényi](#tpc-1-redes-de-erdősrényi)
-8. [TPC 2: redes de Watts–Strogatz](#tpc-2-redes-de-wattsstrogatz)
-9. [TPC 3: redes livres de escala](#tpc-3-redes-livres-de-escala)
-10. [Conclusão](#conclusão)
-11. [Referências](#referências)
-12. [Licença](#licença)
+1. [Author](#author)
+2. [Keywords](#keywords)
+3. [Description](#description)
+4. [How to Run](#how-to-run)
+5. [Goal](#goal)
+   - [Course syllabus](#course-syllabus)
+   - [Repository structure](#repository-structure)
+6. [Assignments and solutions](#assignments-and-solutions)
+7. [Homework 1: Erdős–Rényi networks](#homework-1-erdősrényi-networks)
+8. [Homework 2: Watts–Strogatz networks](#homework-2-wattsstrogatz-networks)
+9. [Homework 3: scale-free networks](#homework-3-scale-free-networks)
+10. [Conclusion](#conclusion)
+11. [References](#references)
+12. [License](#license)
 
-## Autor
+## Author
 
 - [Luan Ribeiro](https://github.com/Ninjaok) - 54993
 
-## Palavras-Chave
+## Keywords
 
-Palavras-chave: Random Graphs; Erdős–Rényi; Watts–Strogatz; Small World; Barabási–Albert; Scale-Free Networks; Preferential Attachment; Degree Distribution; Clustering Coefficient; Average Path Length.
+Random Graphs; Erdős–Rényi; Watts–Strogatz; Small World; Barabási–Albert; Scale-Free Networks; Preferential Attachment; Degree Distribution; Clustering Coefficient; Average Path Length.
 
-## Descrição
+## Description
 
-Este repositório reúne os enunciados e as resoluções dos três trabalhos para casa (TPC) de Grafos e Redes. Cada resolução tem um documento com a teoria, os resultados e a sua interpretação, e um script em Python que gera todas as figuras e todos os números apresentados.
+This repository contains the assignments and solutions of the three homework sets (TPC) of Graphs and Networks. Each solution has a report with the theory, the results and their interpretation, and a Python script that produces every figure and number shown.
 
-## Como Executar o Projeto
+## How to Run
 
-Cada TPC tem um script independente. As sementes são fixas, por isso os resultados são reprodutíveis com as mesmas versões das bibliotecas.
+Each homework has its own script. Seeds are fixed, so results are reproducible with the same library versions.
 
-**Requisitos:** Python 3.9 ou superior, com `networkx`, `numpy`, `scipy` e `matplotlib` (ver [`requirements.txt`](requirements.txt)).
+**Requirements:** Python 3.9 or later, with `networkx`, `numpy`, `scipy` and `matplotlib` (see [`requirements.txt`](requirements.txt)).
 
 <p align="center">
   <img hspace="12" alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
@@ -58,131 +56,114 @@ Cada TPC tem um script independente. As sementes são fixas, por isso os resulta
   <img hspace="12" alt="Matplotlib" src="https://img.shields.io/badge/Matplotlib-11557C?style=flat-square">
 </p>
 
-### Windows
-
-```powershell
-git clone https://github.com/Ninjaok/GR-TPCS.git
-cd GR-TPCS
-
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-
-python resolucoes/tpc_1/tpc_1_resolucao.py
-python resolucoes/tpc_2/tpc_2_resolucao.py
-python resolucoes/tpc_3/tpc_3_resolucao.py
-```
-
-### Linux / macOS
-
 ```bash
 git clone https://github.com/Ninjaok/GR-TPCS.git
 cd GR-TPCS
 
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-python resolucoes/tpc_1/tpc_1_resolucao.py
-python resolucoes/tpc_2/tpc_2_resolucao.py
-python resolucoes/tpc_3/tpc_3_resolucao.py
+python solutions/homework_1/solution.py
+python solutions/homework_2/solution.py
+python solutions/homework_3/solution.py
 ```
 
-## Objetivo
+## Goal
 
-Construir e comparar os três modelos clássicos de redes aleatórias, medindo em cada um a distribuição dos graus, a distância média e o coeficiente de aglomeração. Em cada caso, os valores simulados são confrontados com as fórmulas teóricas, indicando também onde estas deixam de ser válidas.
+To build and compare the three classic random network models, measuring in each the degree distribution, the mean distance and the clustering coefficient. Simulated values are compared with the theoretical formulas, also showing where these stop being valid.
 
-### Programa da unidade curricular
+### Course syllabus
 
-| Tema | Conteúdos | Neste repositório |
+| Topic | Contents | In this repository |
 | --- | --- | :---: |
-| Teoria de grafos | terminologia, representação, conexidade, isomorfismos, árvores, métrica e teoria espectral | |
-| Análise de redes | distribuição dos graus, assortatividade, aglomeração e medidas de centralidade | TPC 1 a 3 |
-| Redes aleatórias | Erdős–Rényi, Watts–Strogatz e Barabási–Albert | TPC 1 a 3 |
-| Redes sociais | centralidade e prestígio, equilíbrio estrutural, subgrupos coesos e redes de afiliação | |
+| Graph theory | terminology, representation, connectivity, isomorphisms, trees, metrics and spectral theory | |
+| Network analysis | degree distribution, assortativity, clustering and centrality measures | Homework 1–3 |
+| Random networks | Erdős–Rényi, Watts–Strogatz and Barabási–Albert | Homework 1–3 |
+| Social networks | centrality and prestige, structural balance, cohesive subgroups and affiliation networks | |
 
-**Avaliação:** exame final (40%, nota mínima 9,5), TPC individual (20%) e trabalho de grupo com relatório e discussão oral (40%).
+**Assessment:** final exam (40%, minimum 9.5), individual homework (20%) and group assignment with report and oral discussion (40%).
 
-### Estrutura do repositório
+### Repository structure
 
 ```text
 GR-TPCS/
-├── documentos/
-│   ├── enunciados/          enunciados em Markdown e PDF
-│   └── temas_graficos.md    cores e estilo das figuras
-├── resolucoes/
-│   └── tpc_N/               documento, script e figuras
-├── testes/                  verificação dos algoritmos
-├── tema.py                  tema comum dos gráficos
+├── docs/
+│   ├── assignments/      assignments (English Markdown, original PDF)
+│   └── plot_theme.md     colours and style of the figures
+├── solutions/
+│   └── homework_N/       solution.md, solution.py, figures/
+├── tests/                checks of the algorithms
+├── theme.py              shared plot theme
 └── requirements.txt
 ```
 
-Os testes correm na raiz com `python -m unittest discover testes`. O estilo das figuras está descrito em [`documentos/temas_graficos.md`](documentos/temas_graficos.md).
+Tests run from the root with `python -m unittest discover tests`. The figure style is described in [`docs/plot_theme.md`](docs/plot_theme.md).
 
-## Enunciados e resoluções
+## Assignments and solutions
 
-| TPC | Modelo | Enunciado | Resolução | Código |
+| Homework | Model | Assignment | Solution | Code |
 | :---: | --- | --- | --- | --- |
-| 1 | Erdős–Rényi, $G_{(n,p)}$ | [Markdown](documentos/enunciados/tpc_1.md) · [PDF](documentos/enunciados/tpc_1.pdf) | [Resolução](resolucoes/tpc_1/tpc_1_resolucao.md) | [Python](resolucoes/tpc_1/tpc_1_resolucao.py) |
-| 2 | Watts–Strogatz, $G_{(n,k,p)}$ | [Markdown](documentos/enunciados/tpc_2.md) · [PDF](documentos/enunciados/tpc_2.pdf) | [Resolução](resolucoes/tpc_2/tpc_2_resolucao.md) | [Python](resolucoes/tpc_2/tpc_2_resolucao.py) |
-| 3 | Barabási–Albert, $G_{(n,n_0,m)}$ | [Markdown](documentos/enunciados/tpc_3.md) · [PDF](documentos/enunciados/tpc_3.pdf) | [Resolução](resolucoes/tpc_3/tpc_3_resolucao.md) | [Python](resolucoes/tpc_3/tpc_3_resolucao.py) |
+| 1 | Erdős–Rényi, $G_{(n,p)}$ | [English](docs/assignments/homework_1.md) · [PDF](docs/assignments/homework_1.pdf) | [Report](solutions/homework_1/solution.md) | [Python](solutions/homework_1/solution.py) |
+| 2 | Watts–Strogatz, $G_{(n,k,p)}$ | [English](docs/assignments/homework_2.md) · [PDF](docs/assignments/homework_2.pdf) | [Report](solutions/homework_2/solution.md) | [Python](solutions/homework_2/solution.py) |
+| 3 | Barabási–Albert, $G_{(n,n_0,m)}$ | [English](docs/assignments/homework_3.md) · [PDF](docs/assignments/homework_3.pdf) | [Report](solutions/homework_3/solution.md) | [Python](solutions/homework_3/solution.py) |
 
-## TPC 1: redes de Erdős–Rényi
+## Homework 1: Erdős–Rényi networks
 
-Constroem-se redes com $n = 50$ nós nos quatro regimes topológicos. À medida que $p$ cresce, os aglomerados isolados fundem-se numa componente gigante que acaba por incluir todos os nós.
+Networks with $n = 50$ nodes in the four topological regimes. As $p$ grows, isolated clusters merge into a giant component that eventually contains every node.
 
 <p align="center">
-  <img src="resolucoes/tpc_1/figuras/line_charts/09_transicao_de_fases.png" alt="Fração de nós no maior aglomerado em função do grau médio, com os quatro regimes assinalados" width="75%">
+  <img src="solutions/homework_1/figures/line_charts/09_phase_transition.png" alt="Fraction of nodes in the largest component versus mean degree, with the four regimes marked" width="75%">
 </p>
 
-| Regime | $p$ | Grau médio teórico | Maior aglomerado | Distância média | Aglomeração |
+| Regime | $p$ | Theoretical mean degree | Largest component | Mean distance | Clustering |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| Subcrítico | 0.01 | 0.49 | 4/50 | 1.67 | 0.000 |
-| Crítico | 0.02 | 0.98 | 13/50 | 3.56 | 0.000 |
-| Supercrítico | 0.05 | 2.45 | 45/50 | 3.34 | 0.043 |
-| Conexo | 0.12 | 5.88 | 50/50 | 2.24 | 0.150 |
+| Subcritical | 0.01 | 0.49 | 4/50 | 1.67 | 0.000 |
+| Critical | 0.02 | 0.98 | 13/50 | 3.56 | 0.000 |
+| Supercritical | 0.05 | 2.45 | 45/50 | 3.34 | 0.043 |
+| Connected | 0.12 | 5.88 | 50/50 | 2.24 | 0.150 |
 
-A distância média é medida no maior aglomerado. Os valores são de uma rede por regime; as médias de 1000 redes estão na [resolução](resolucoes/tpc_1/tpc_1_resolucao.md).
+The mean distance is measured on the largest component. These are values of one network per regime; means over 1000 networks are in the [report](solutions/homework_1/solution.md).
 
-## TPC 2: redes de Watts–Strogatz
+## Homework 2: Watts–Strogatz networks
 
-Com $n = 10^4$ e $k = 16$, a propriedade de pequenos mundos verifica-se em $]10^{-3}, 10^{-1}[$: a distância média desce de 27.7 para 4.8 passos, enquanto a aglomeração conserva pelo menos 73% do valor da rede regular.
-
-<p align="center">
-  <img src="resolucoes/tpc_2/figuras/line_charts/01_pequenos_mundos.png" alt="Distância média e aglomeração normalizadas em função de p, com o intervalo de pequenos mundos e o ponto de cruzamento" width="75%">
-</p>
-
-- **Ponto de cruzamento:** $p_c \approx 0.79$ com o algoritmo dos slides. Na figura do enunciado lê-se cerca de 0.5; a resolução discute uma explicação possível.
-- **Redes pequenas ($n = 40$, $k = 6$):** o melhor compromisso entre distância curta e aglomeração elevada ocorre em $p = 0.2$.
-
-## TPC 3: redes livres de escala
-
-A sequência do enunciado corresponde ao modelo de Barabási–Albert com $m = 3$. O programa reproduz os cinco passos e propõe o sexto.
+With $n = 10^4$ and $k = 16$, the small-world property holds on $]10^{-3}, 10^{-1}[$: the mean distance drops from 27.7 to 4.8 steps while clustering keeps at least 73% of the regular network value.
 
 <p align="center">
-  <img src="resolucoes/tpc_3/figuras/redes/01_sequencia_ba.png" alt="Cinco passos da construção da rede de Barabási–Albert e uma solução para o sexto passo" width="100%">
+  <img src="solutions/homework_2/figures/line_charts/01_small_world.png" alt="Normalised mean distance and clustering versus p, with the small-world interval and the crossing point" width="75%">
 </p>
 
-Na rede $G_{(12,6,3)}$, gerada pelo algoritmo generalizado com $a = 2$:
+- **Crossing point:** $p_c \approx 0.79$ with the algorithm of the slides. The figure in the assignment reads about 0.5; the report discusses a possible explanation.
+- **Small networks ($n = 40$, $k = 6$):** the best trade-off between short distance and high clustering is at $p = 0.2$.
 
-- **Expoente teórico:** $\alpha = 2.2$, no intervalo $]2, 3[$ dos ultra-pequenos mundos.
-- **Distância média:** 1.18, muito abaixo dos 4.99 da fórmula assintótica, porque a rede é pequena e tem 82% das arestas possíveis.
-- **Distribuição dos graus:** a lei de potência não é visível com 12 nós. Em redes com 10 000 nós surge uma cauda pesada, com expoente estimado entre 1.92 e 2.07.
+## Homework 3: scale-free networks
 
-## Conclusão
+The sequence in the assignment matches the Barabási–Albert model with $m = 3$. The program reproduces the five steps and proposes the sixth.
 
-Os três modelos explicam propriedades diferentes das redes reais. O de Erdős–Rényi mostra como surge a conectividade e tem distâncias curtas, mas pouca aglomeração. O de Watts–Strogatz junta distâncias curtas e aglomeração elevada, porque bastam poucos atalhos para aproximar toda a rede. O de Barabási–Albert acrescenta o crescimento e a ligação preferencial, de onde resultam os hubs.
+<p align="center">
+  <img src="solutions/homework_3/figures/networks/01_ba_sequence.png" alt="Five construction steps of the Barabási–Albert network and one solution for the sixth" width="100%">
+</p>
 
-As fórmulas teóricas são, em geral, resultados para redes grandes. Funcionam bem no TPC 2, com 10 000 nós, mas falham de forma clara na rede de 12 nós do TPC 3. Por isso, cada resolução apresenta o valor medido ao lado do teórico.
+For the network $G_{(12,6,3)}$, built with the generalised algorithm and $a = 2$:
 
-## Referências
+- **Theoretical exponent:** $\alpha = 2.2$, inside the ultra-small-world range $]2, 3[$.
+- **Mean distance:** 1.18, far below the 4.99 of the asymptotic formula, because the network is small and has 82% of the possible edges.
+- **Degree distribution:** no power law is visible with 12 nodes. Networks with 10,000 nodes show a heavy tail, with estimated exponent between 1.92 and 2.07.
 
-1. **Barabási, A.-L. e Albert, R.** (1999). Emergence of scaling in random networks. *Science*, 286(5439), 509-512.
-2. **Rocha, J. L. e Carvalho, S.** *Grafos e Redes*: slides das aulas. ISEL, Departamento de Matemática. Capítulos 7 (redes aleatórias), 8 (pequenos mundos) e 9 (redes livres de escala).
-3. **Watts, D. J. e Strogatz, S. H.** (1998). Collective dynamics of small-world networks. *Nature*, 393, 440-442.
+## Conclusion
 
-## Licença
+The three models explain different properties of real networks. Erdős–Rényi shows how connectivity emerges and has short distances but little clustering. Watts–Strogatz combines short distances with high clustering, because a few shortcuts bring the whole network closer. Barabási–Albert adds growth and preferential attachment, which produce hubs.
 
-O código, os textos e as figuras das resoluções estão sob a [licença MIT](LICENSE).
+The theoretical formulas are mostly results for large networks. They work well in Homework 2, with 10,000 nodes, and clearly fail for the 12-node network of Homework 3. That is why each report shows the measured value next to the theoretical one.
 
-A licença MIT não abrange os materiais de terceiros incluídos no repositório: o **logótipo do ISEL** e os **enunciados dos TPC**, com as respetivas transcrições e figuras (`documentos/`), pertencem aos respetivos titulares.
+## References
+
+1. **Barabási, A.-L. and Albert, R.** (1999). Emergence of scaling in random networks. *Science*, 286(5439), 509-512.
+2. **Rocha, J. L. and Carvalho, S.** *Grafos e Redes*: lecture slides (in Portuguese). ISEL, Department of Mathematics. Chapters 7 (random networks), 8 (small worlds) and 9 (scale-free networks).
+3. **Watts, D. J. and Strogatz, S. H.** (1998). Collective dynamics of small-world networks. *Nature*, 393, 440-442.
+
+## License
+
+The code, texts and figures of the solutions are under the [MIT license](LICENSE).
+
+The MIT license does not cover third-party material included in the repository: the **ISEL logo** and the **homework assignments**, with their translations and figures (`docs/`), belong to their respective owners.
