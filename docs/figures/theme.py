@@ -1,4 +1,4 @@
-"""Shared plot theme. Full description in docs/plot_theme.md."""
+"""Shared plot theme. Full description in docs/figures/plot_theme.md."""
 
 from __future__ import annotations
 
@@ -11,6 +11,8 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import networkx as nx
+
+FIGURES = Path(__file__).resolve().parent     # figures are in en/ and pt/
 
 TEXT, MUTED, GRID, GRID_MINOR, OUTLINE = (
     "#191919", "#666666", "#e6e6e6", "#f2f2f2", "#999999")
@@ -77,13 +79,14 @@ def draw_edges(G, pos, ax, edge_list=None, color=EDGE, width=1.0, style="solid")
 def save(figure, folder: Path, name: str) -> str:
     """Saves a PNG (150 dpi) to folder/name and closes the figure.
 
-    With PLOT_LANG=pt the texts are translated and saved in figures_pt/.
+    folder is inside FIGURES / "en". With PLOT_LANG=pt the texts are translated
+    and saved in the same place under pt/.
     """
     folder = Path(folder)
     if os.environ.get("PLOT_LANG") == "pt":
         import theme_pt
         theme_pt.translate(figure)
-        folder = folder.with_name(folder.name + "_pt")
+        folder = FIGURES / "pt" / folder.relative_to(FIGURES / "en")
     path = folder / name
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=150, bbox_inches="tight")

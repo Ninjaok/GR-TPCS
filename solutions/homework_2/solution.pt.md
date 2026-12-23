@@ -10,7 +10,7 @@ Exercícios 1 e 2 — Redes aleatórias $G_{(n,k,p)}$ de Watts–Strogatz (WS).
 > Código: [`solution.py`](solution.py) · correr com `python solution.py` (ver [Como correr](#como-correr))
 > Versão PDF: [solution.pt.pdf](solution.pt.pdf)
 
-Toda a resolução segue o slide da UC **`08-Small-World.pdf`**. As contas foram feitas em Python (NetworkX + NumPy + SciPy) com semente fixa (`SEED = 42`), por isso **as figuras e os números deste documento são reprodutíveis**. O estilo das figuras segue o [tema comum](../../docs/plot_theme.pt.md).
+Toda a resolução segue o slide da UC **`08-Small-World.pdf`**. As contas foram feitas em Python (NetworkX + NumPy + SciPy) com semente fixa (`SEED = 42`), por isso **as figuras e os números deste documento são reprodutíveis**. O estilo das figuras segue o [tema comum](../../docs/figures/plot_theme.md).
 
 ---
 
@@ -48,7 +48,7 @@ Numa rede social, é a situação em que os nossos amigos se conhecem entre si, 
 
 Depois, simularam-se **8 redes independentes** para cada um de 31 valores de $p$:
 
-![Distância e aglomeração normalizadas em função de p](figures_pt/line_charts/01_small_world.png)
+![Distância e aglomeração normalizadas em função de p](../../docs/figures/pt/homework_2/line_charts/01_small_world.png)
 
 | $p$ | Atalhos (média) | $\overline{d}$ | $\overline{d}(p)/\overline{d}(0)$ | $cc(p)/cc(0)$ | $(1-p)^3$ |
 |---|---|---|---|---|---|
@@ -97,12 +97,12 @@ Todas têm $m = nk/2 = 120$ ligações. Escolheu-se uma rede por valor de $p$, c
 
 <table>
   <tr>
-    <td width="50%"><img src="figures_pt/networks/02_network_p0.png" alt="Rede com p = 0" width="100%"></td>
-    <td width="50%"><img src="figures_pt/networks/03_network_p002.png" alt="Rede com p = 0.02" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_2/networks/02_network_p0.png" alt="Rede com p = 0" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_2/networks/03_network_p002.png" alt="Rede com p = 0.02" width="100%"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="figures_pt/networks/04_network_p02.png" alt="Rede com p = 0.2" width="100%"></td>
-    <td width="50%"><img src="figures_pt/networks/05_network_p1.png" alt="Rede com p = 1" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_2/networks/04_network_p02.png" alt="Rede com p = 0.2" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_2/networks/05_network_p1.png" alt="Rede com p = 1" width="100%"></td>
   </tr>
 </table>
 
@@ -126,12 +126,12 @@ Todas têm $m = nk/2 = 120$ ligações. Escolheu-se uma rede por valor de $p$, c
 
 <table>
   <tr>
-    <td width="50%"><img src="figures_pt/bar_charts/06_degrees_p0.png" alt="Graus com p = 0" width="100%"></td>
-    <td width="50%"><img src="figures_pt/bar_charts/07_degrees_p002.png" alt="Graus com p = 0.02" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_2/bar_charts/06_degrees_p0.png" alt="Graus com p = 0" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_2/bar_charts/07_degrees_p002.png" alt="Graus com p = 0.02" width="100%"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="figures_pt/bar_charts/08_degrees_p02.png" alt="Graus com p = 0.2" width="100%"></td>
-    <td width="50%"><img src="figures_pt/bar_charts/09_degrees_p1.png" alt="Graus com p = 1" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_2/bar_charts/08_degrees_p02.png" alt="Graus com p = 0.2" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_2/bar_charts/09_degrees_p1.png" alt="Graus com p = 1" width="100%"></td>
   </tr>
 </table>
 
@@ -173,7 +173,7 @@ pip install -r requirements.txt
 PLOT_LANG=pt python solutions/homework_2/solution.py
 ```
 
-O programa imprime o relatório numérico na consola e grava as figuras em `figures_pt/`.
+O programa imprime o relatório numérico na consola e grava as figuras em `docs/figures/pt/homework_2/`.
 
 ---
 

@@ -10,7 +10,7 @@ Exercício 1 — Redes aleatórias $G(n,p)$ de Erdős–Rényi (ER), com $n = 50
 > Código: [`solution.py`](solution.py) · correr com `python solution.py` (ver [Como correr](#como-correr))
 > Versão PDF: [solution.pt.pdf](solution.pt.pdf)
 
-Toda a resolução segue o slide da UC **`07-Redes-Aleatorias.pdf`**. O estilo das figuras segue o [tema comum](../../docs/plot_theme.pt.md). As contas foram
+Toda a resolução segue o slide da UC **`07-Redes-Aleatorias.pdf`**. O estilo das figuras segue o [tema comum](../../docs/figures/plot_theme.md). As contas foram
 feitas em Python (NetworkX + NumPy + SciPy) com semente fixa (`SEED = 42`), por isso
 **as figuras e os números deste documento são reprodutíveis**.
 
@@ -32,12 +32,12 @@ $p$ de modo a que $\langle k\rangle = p(n-1)$ caia claramente em cada regime:
 
 <table>
   <tr>
-    <td width="50%"><img src="figures_pt/networks/01_network_subcritical.png" alt="Rede: subcritico" width="100%"></td>
-    <td width="50%"><img src="figures_pt/networks/02_network_critical.png" alt="Rede: critico" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_1/networks/01_network_subcritical.png" alt="Rede: subcritico" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_1/networks/02_network_critical.png" alt="Rede: critico" width="100%"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="figures_pt/networks/03_network_supercritical.png" alt="Rede: supercritico" width="100%"></td>
-    <td width="50%"><img src="figures_pt/networks/04_network_connected.png" alt="Rede: conexo" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_1/networks/03_network_supercritical.png" alt="Rede: supercritico" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_1/networks/04_network_connected.png" alt="Rede: conexo" width="100%"></td>
   </tr>
 </table>
 
@@ -72,7 +72,7 @@ Os valores empíricos **confirmam a teoria dos slides 39–42**:
 A curva da **transição de fases** (fração $N_\mathcal{G}/n$ em função de $\langle k\rangle$,
 reproduzindo o slide 38) situa os quatro pontos escolhidos:
 
-![Transição de fases](figures_pt/line_charts/09_phase_transition.png)
+![Transição de fases](../../docs/figures/pt/homework_1/line_charts/09_phase_transition.png)
 
 O "salto" da componente gigante dá-se em $\langle k\rangle=1$ (linha amarela) e a
 saturação ($N_\mathcal{G}/n\to 1$) a partir de $\langle k\rangle=\ln n$ (linha verde).
@@ -84,12 +84,12 @@ aproximada pela **Poisson**$(\langle k\rangle)$ quando $p$ é pequeno (slides 33
 
 <table>
   <tr>
-    <td width="50%"><img src="figures_pt/bar_charts/05_degrees_subcritical.png" alt="Distribuição dos graus: subcritico" width="100%"></td>
-    <td width="50%"><img src="figures_pt/bar_charts/06_degrees_critical.png" alt="Distribuição dos graus: critico" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_1/bar_charts/05_degrees_subcritical.png" alt="Distribuição dos graus: subcritico" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_1/bar_charts/06_degrees_critical.png" alt="Distribuição dos graus: critico" width="100%"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="figures_pt/bar_charts/07_degrees_supercritical.png" alt="Distribuição dos graus: supercritico" width="100%"></td>
-    <td width="50%"><img src="figures_pt/bar_charts/08_degrees_connected.png" alt="Distribuição dos graus: conexo" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_1/bar_charts/07_degrees_supercritical.png" alt="Distribuição dos graus: supercritico" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_1/bar_charts/08_degrees_connected.png" alt="Distribuição dos graus: conexo" width="100%"></td>
   </tr>
 </table>
 
@@ -188,7 +188,7 @@ pip install -r requirements.txt
 PLOT_LANG=pt python solutions/homework_1/solution.py
 ```
 
-O programa imprime o relatório numérico na consola e grava as figuras em `figures_pt/`.
+O programa imprime o relatório numérico na consola e grava as figuras em `docs/figures/pt/homework_1/`.
 
 ---
 

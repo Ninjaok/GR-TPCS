@@ -10,7 +10,7 @@ Exercícios 1 e 2 — Redes livres de escala: Barabási–Albert (BA) e Dorogovt
 > Código: [`solution.py`](solution.py) · correr com `python solution.py` (ver [Como correr](#como-correr))
 > Versão PDF: [solution.pt.pdf](solution.pt.pdf)
 
-Toda a resolução segue o slide da UC **`09-Redes-Livres-de-Escala.pdf`**. As contas foram feitas em Python (NetworkX + NumPy + SciPy) com sementes fixas, por isso **as figuras e os números deste documento são reprodutíveis**. O estilo das figuras segue o [tema comum](../../docs/plot_theme.pt.md).
+Toda a resolução segue o slide da UC **`09-Redes-Livres-de-Escala.pdf`**. As contas foram feitas em Python (NetworkX + NumPy + SciPy) com sementes fixas, por isso **as figuras e os números deste documento são reprodutíveis**. O estilo das figuras segue o [tema comum](../../docs/figures/plot_theme.md).
 
 ---
 
@@ -40,7 +40,7 @@ Assim, $n(t) = 3 + t$ e $m(t) = 3 + 3t$: a figura tem 3, 6, 9, 12 e 15 ligaçõe
 
 O programa corre o algoritmo com sementes sucessivas até coincidir com a figura (semente 1797) e **continua a mesma execução** até ao sexto passo.
 
-![Reprodução da figura e sexto passo](figures_pt/networks/01_ba_sequence.png)
+![Reprodução da figura e sexto passo](../../docs/figures/pt/homework_3/networks/01_ba_sequence.png)
 
 | Passo | Nó novo | Liga a | Probabilidade (preferencial) | Probabilidade (uniforme) |
 |---|---|---|---|---|
@@ -78,7 +78,7 @@ São 6 iterações com 9 ligações cada, num total de **54**.
 
 > **Convenção.** No início todos os graus são zero e as probabilidades ficam 0/0. Nesses casos a escolha é uniforme. Os graus são atualizados após cada ligação.
 
-![Iterações de t = 0 a t = 6](figures_pt/networks/02_iterations.png)
+![Iterações de t = 0 a t = 6](../../docs/figures/pt/homework_3/networks/02_iterations.png)
 
 | $t$ | Nó novo | Liga a | Ligações internas | Total |
 |---|---|---|---|---|
@@ -97,8 +97,8 @@ $$\alpha = 2 + \frac{1}{1+2a} = 2 + \frac{1}{5} = 2.2$$
 
 <table>
   <tr>
-    <td width="50%"><img src="figures_pt/bar_charts/03_degrees_12_nodes.png" alt="Graus na rede de 12 nós" width="100%"></td>
-    <td width="50%"><img src="figures_pt/line_charts/04_degrees_large_network.png" alt="Graus em redes com 10 000 nós" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_3/bar_charts/03_degrees_12_nodes.png" alt="Graus na rede de 12 nós" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/pt/homework_3/line_charts/04_degrees_large_network.png" alt="Graus em redes com 10 000 nós" width="100%"></td>
   </tr>
 </table>
 
@@ -153,7 +153,7 @@ Em 500 redes, a média é também 1.18. **Para esta rede deve usar-se o valor me
 | 1000 | 2.63 | 2.70 | 1.93 | 6.91 | 180 |
 | 10 000 | 2.94 | 3.52 | 2.22 | 9.21 | 700 |
 
-![Crescimento da distância média](figures_pt/line_charts/05_mean_distance.png)
+![Crescimento da distância média](../../docs/figures/pt/homework_3/line_charts/05_mean_distance.png)
 
 - Na rede de ER, cada vez que $n$ é multiplicado por 10, a distância sobe cerca de 0.8, como se espera de $\ln n$.
 - No BA generalizado, a subida **abranda**: 0.61 e depois 0.31.
@@ -188,7 +188,7 @@ pip install -r requirements.txt
 PLOT_LANG=pt python solutions/homework_3/solution.py
 ```
 
-O programa imprime o relatório numérico na consola e grava as figuras em `figures_pt/`.
+O programa imprime o relatório numérico na consola e grava as figuras em `docs/figures/pt/homework_3/`.
 
 ---
 

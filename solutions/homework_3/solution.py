@@ -24,11 +24,11 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "docs"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "docs" / "figures"))
 import theme  # noqa: E402
 
 SEED = 42
-FIG_DIR = Path(__file__).resolve().parent / "figures"
+FIG_DIR = theme.FIGURES / "en" / "homework_3"
 
 
 def choose_nodes(G: nx.Graph, m: int, rng: np.random.Generator) -> list:

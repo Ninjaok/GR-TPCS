@@ -10,7 +10,7 @@ Exercises 1 and 2: scale-free networks, BarabÃ¡siâ€“Albert (BA) and Dorogovtsevâ
 > Code: [`solution.py`](solution.py) Â· run with `python solution.py` (see [How to run](#how-to-run))
 > PDF version: [solution.pdf](solution.pdf)
 
-The whole solution follows the course slides **`09-Redes-Livres-de-Escala.pdf`** (in Portuguese). Computations were done in Python (NetworkX + NumPy + SciPy) with fixed seeds, so **the figures and numbers here are reproducible**. Figures follow the [shared theme](../../docs/plot_theme.md).
+The whole solution follows the course slides **`09-Redes-Livres-de-Escala.pdf`** (in Portuguese). Computations were done in Python (NetworkX + NumPy + SciPy) with fixed seeds, so **the figures and numbers here are reproducible**. Figures follow the [shared theme](../../docs/figures/plot_theme.md).
 
 ---
 
@@ -40,7 +40,7 @@ So $n(t) = 3 + t$ and $m(t) = 3 + 3t$: the figure has 3, 6, 9, 12 and 15 edges â
 
 The program runs the algorithm with successive seeds until it matches the figure (seed 1797) and **continues the same run** to the sixth step.
 
-![Reproduction of the figure and sixth step](figures/networks/01_ba_sequence.png)
+![Reproduction of the figure and sixth step](../../docs/figures/en/homework_3/networks/01_ba_sequence.png)
 
 | Step | New node | Joins | Probability (preferential) | Probability (uniform) |
 |---|---|---|---|---|
@@ -78,7 +78,7 @@ That is 6 iterations of 9 edges each, **54** in total.
 
 > **Convention.** At the start all degrees are zero and the probabilities are 0/0. In those cases the choice is uniform. Degrees are updated after each edge.
 
-![Iterations from t = 0 to t = 6](figures/networks/02_iterations.png)
+![Iterations from t = 0 to t = 6](../../docs/figures/en/homework_3/networks/02_iterations.png)
 
 | $t$ | New node | Joins | Internal edges | Total |
 |---|---|---|---|---|
@@ -97,8 +97,8 @@ $$\alpha = 2 + \frac{1}{1+2a} = 2 + \frac{1}{5} = 2.2$$
 
 <table>
   <tr>
-    <td width="50%"><img src="figures/bar_charts/03_degrees_12_nodes.png" alt="Degrees in the 12-node network" width="100%"></td>
-    <td width="50%"><img src="figures/line_charts/04_degrees_large_network.png" alt="Degrees in networks with 10,000 nodes" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_3/bar_charts/03_degrees_12_nodes.png" alt="Degrees in the 12-node network" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_3/line_charts/04_degrees_large_network.png" alt="Degrees in networks with 10,000 nodes" width="100%"></td>
   </tr>
 </table>
 
@@ -153,7 +153,7 @@ Over 500 networks the mean is also 1.18. **For this network the measured value s
 | 1000 | 2.63 | 2.70 | 1.93 | 6.91 | 180 |
 | 10,000 | 2.94 | 3.52 | 2.22 | 9.21 | 700 |
 
-![Growth of the mean distance](figures/line_charts/05_mean_distance.png)
+![Growth of the mean distance](../../docs/figures/en/homework_3/line_charts/05_mean_distance.png)
 
 - In the ER network, each tenfold increase of $n$ raises the distance by about 0.8, as expected from $\ln n$.
 - In generalised BA the rise **slows down**: 0.61 and then 0.31.
@@ -188,7 +188,7 @@ pip install -r requirements.txt
 python solutions/homework_3/solution.py
 ```
 
-The program prints the numeric report and saves the figures in `figures/`.
+The program prints the numeric report and saves the figures in `docs/figures/en/homework_3/`.
 
 ---
 

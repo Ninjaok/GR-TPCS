@@ -96,15 +96,15 @@ To build and compare the three classic random network models, measuring in each 
 GR-TPCS/
 ├── docs/
 │   ├── assignments/      assignments (English Markdown, original PDF)
-│   ├── theme.py          shared plot theme
-│   └── plot_theme.md     colours and style of the figures
+│   ├── figures/          figures (en, pt), plot theme and its description
+│   └── logo/             images of the README header
 ├── solutions/
-│   └── homework_N/       solution (.md, .pdf, .py), theory.md, figures/
+│   └── homework_N/       solution (.md, .pdf, .py), theory.md
 ├── tests/                checks of the algorithms
 └── requirements.txt
 ```
 
-Tests run from the root with `python -m unittest discover tests`. The figure style is described in [`docs/plot_theme.md`](docs/plot_theme.md).
+Tests run from the root with `python -m unittest discover tests`. The figure style is described in [`docs/figures/plot_theme.md`](docs/figures/plot_theme.md).
 
 ## Assignments and solutions
 
@@ -119,7 +119,7 @@ Tests run from the root with `python -m unittest discover tests`. The figure sty
 Networks with $n = 50$ nodes in the four topological regimes. As $p$ grows, isolated clusters merge into a giant component that eventually contains every node.
 
 <p align="center">
-  <img src="solutions/homework_1/figures/line_charts/09_phase_transition.png" alt="Fraction of nodes in the largest component versus mean degree, with the four regimes marked" width="75%">
+  <img src="docs/figures/en/homework_1/line_charts/09_phase_transition.png" alt="Fraction of nodes in the largest component versus mean degree, with the four regimes marked" width="75%">
 </p>
 
 | Regime | $p$ | Theoretical mean degree | Largest component | Mean distance | Clustering |
@@ -136,7 +136,7 @@ The mean distance is measured on the largest component. These are values of one 
 With $n = 10^4$ and $k = 16$, the small-world property holds on $]10^{-3}, 10^{-1}[$: the mean distance drops from 27.7 to 4.8 steps while clustering keeps at least 73% of the regular network value.
 
 <p align="center">
-  <img src="solutions/homework_2/figures/line_charts/01_small_world.png" alt="Normalised mean distance and clustering versus p, with the small-world interval and the crossing point" width="75%">
+  <img src="docs/figures/en/homework_2/line_charts/01_small_world.png" alt="Normalised mean distance and clustering versus p, with the small-world interval and the crossing point" width="75%">
 </p>
 
 - **Crossing point:** $p_c \approx 0.79$ with the algorithm of the slides. The figure in the assignment reads about 0.5; the report discusses a possible explanation.
@@ -147,7 +147,7 @@ With $n = 10^4$ and $k = 16$, the small-world property holds on $]10^{-3}, 10^{-
 The sequence in the assignment matches the Barabási–Albert model with $m = 3$. The program reproduces the five steps and proposes the sixth.
 
 <p align="center">
-  <img src="solutions/homework_3/figures/networks/01_ba_sequence.png" alt="Five construction steps of the Barabási–Albert network and one solution for the sixth" width="100%">
+  <img src="docs/figures/en/homework_3/networks/01_ba_sequence.png" alt="Five construction steps of the Barabási–Albert network and one solution for the sixth" width="100%">
 </p>
 
 For the network $G_{(12,6,3)}$, built with the generalised algorithm and $a = 2$:

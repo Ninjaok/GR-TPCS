@@ -15,7 +15,7 @@ topological regimes (38–42), with critical probability p_c = 1/n:
     Connected     : <k> > ln(n)   and  p > ln(n)/n
 
 Run:  python solution.py
-Saves the figures in figures/ and prints the numeric report.
+Saves the figures in docs/figures/en/homework_1/ and prints the numeric report.
 """
 
 from __future__ import annotations
@@ -30,12 +30,12 @@ import networkx as nx
 import numpy as np
 from scipy.stats import binom, poisson
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "docs"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "docs" / "figures"))
 import theme  # noqa: E402
 
 N = 50
 SEED = 42
-FIG_DIR = Path(__file__).resolve().parent / "figures"
+FIG_DIR = theme.FIGURES / "en" / "homework_1"
 
 #   p_c = 1/n = 0.02 ;  ln(n)/n ≈ 0.0782 ;  ln(50) ≈ 3.912
 REGIMES = [

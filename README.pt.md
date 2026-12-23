@@ -115,16 +115,15 @@ Construir e comparar os três modelos clássicos de redes aleatórias, medindo e
 GR-TPCS/
 ├── docs/
 │   ├── assignments/      enunciados (Markdown em EN e PT, PDF original)
-│   ├── theme.py          tema comum dos gráficos
-│   ├── theme_pt.py       tradução das figuras
-│   └── plot_theme.pt.md  cores e estilo das figuras
+│   ├── figures/          figuras (en, pt), tema dos gráficos e a sua descrição
+│   └── logo/             imagens do cabeçalho do README
 ├── solutions/
-│   └── homework_N/       relatório (.md, .pdf), teoria, solution.py, figures/, figures_pt/
+│   └── homework_N/       relatório (.md, .pdf), teoria, solution.py
 ├── tests/                verificação dos algoritmos
 └── requirements.txt
 ```
 
-Os testes correm na raiz com `python -m unittest discover tests`. O estilo das figuras está descrito em [`docs/plot_theme.pt.md`](docs/plot_theme.pt.md).
+Os testes correm na raiz com `python -m unittest discover tests`. O estilo das figuras está descrito em [`docs/figures/plot_theme.md`](docs/figures/plot_theme.md).
 
 ## Enunciados e resoluções
 
@@ -139,7 +138,7 @@ Os testes correm na raiz com `python -m unittest discover tests`. O estilo das f
 Constroem-se redes com $n = 50$ nós nos quatro regimes topológicos. À medida que $p$ cresce, os aglomerados isolados fundem-se numa componente gigante que acaba por incluir todos os nós.
 
 <p align="center">
-  <img src="solutions/homework_1/figures_pt/line_charts/09_phase_transition.png" alt="Fração de nós no maior aglomerado em função do grau médio, com os quatro regimes assinalados" width="75%">
+  <img src="docs/figures/pt/homework_1/line_charts/09_phase_transition.png" alt="Fração de nós no maior aglomerado em função do grau médio, com os quatro regimes assinalados" width="75%">
 </p>
 
 | Regime | $p$ | Grau médio teórico | Maior aglomerado | Distância média | Aglomeração |
@@ -156,7 +155,7 @@ A distância média é medida no maior aglomerado. Os valores são de uma rede p
 Com $n = 10^4$ e $k = 16$, a propriedade de pequenos mundos verifica-se em $]10^{-3}, 10^{-1}[$: a distância média desce de 27.7 para 4.8 passos, enquanto a aglomeração conserva pelo menos 73% do valor da rede regular.
 
 <p align="center">
-  <img src="solutions/homework_2/figures_pt/line_charts/01_small_world.png" alt="Distância média e aglomeração normalizadas em função de p, com o intervalo de pequenos mundos e o ponto de cruzamento" width="75%">
+  <img src="docs/figures/pt/homework_2/line_charts/01_small_world.png" alt="Distância média e aglomeração normalizadas em função de p, com o intervalo de pequenos mundos e o ponto de cruzamento" width="75%">
 </p>
 
 - **Ponto de cruzamento:** $p_c \approx 0.79$ com o algoritmo dos slides. Na figura do enunciado lê-se cerca de 0.5; a resolução discute uma explicação possível.
@@ -167,7 +166,7 @@ Com $n = 10^4$ e $k = 16$, a propriedade de pequenos mundos verifica-se em $]10^
 A sequência do enunciado corresponde ao modelo de Barabási–Albert com $m = 3$. O programa reproduz os cinco passos e propõe o sexto.
 
 <p align="center">
-  <img src="solutions/homework_3/figures_pt/networks/01_ba_sequence.png" alt="Cinco passos da construção da rede de Barabási–Albert e uma solução para o sexto passo" width="100%">
+  <img src="docs/figures/pt/homework_3/networks/01_ba_sequence.png" alt="Cinco passos da construção da rede de Barabási–Albert e uma solução para o sexto passo" width="100%">
 </p>
 
 Na rede $G_{(12,6,3)}$, gerada pelo algoritmo generalizado com $a = 2$:

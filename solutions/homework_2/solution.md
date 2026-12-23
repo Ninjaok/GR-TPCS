@@ -10,7 +10,7 @@ Exercises 1 and 2: Watts–Strogatz (WS) random networks $G_{(n,k,p)}$.
 > Code: [`solution.py`](solution.py) · run with `python solution.py` (see [How to run](#how-to-run))
 > PDF version: [solution.pdf](solution.pdf)
 
-The whole solution follows the course slides **`08-Small-World.pdf`** (in Portuguese). Computations were done in Python (NetworkX + NumPy + SciPy) with a fixed seed (`SEED = 42`), so **the figures and numbers here are reproducible**. Figures follow the [shared theme](../../docs/plot_theme.md).
+The whole solution follows the course slides **`08-Small-World.pdf`** (in Portuguese). Computations were done in Python (NetworkX + NumPy + SciPy) with a fixed seed (`SEED = 42`), so **the figures and numbers here are reproducible**. Figures follow the [shared theme](../../docs/figures/plot_theme.md).
 
 ---
 
@@ -48,7 +48,7 @@ In a social network, this is when our friends know each other, yet a few distant
 
 Then **8 independent networks** were simulated for each of 31 values of $p$:
 
-![Normalised distance and clustering versus p](figures/line_charts/01_small_world.png)
+![Normalised distance and clustering versus p](../../docs/figures/en/homework_2/line_charts/01_small_world.png)
 
 | $p$ | Shortcuts (mean) | $\overline{d}$ | $\overline{d}(p)/\overline{d}(0)$ | $cc(p)/cc(0)$ | $(1-p)^3$ |
 |---|---|---|---|---|---|
@@ -97,12 +97,12 @@ All have $m = nk/2 = 120$ edges. One network per value of $p$, with shortcuts in
 
 <table>
   <tr>
-    <td width="50%"><img src="figures/networks/02_network_p0.png" alt="Network with p = 0" width="100%"></td>
-    <td width="50%"><img src="figures/networks/03_network_p002.png" alt="Network with p = 0.02" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_2/networks/02_network_p0.png" alt="Network with p = 0" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_2/networks/03_network_p002.png" alt="Network with p = 0.02" width="100%"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="figures/networks/04_network_p02.png" alt="Network with p = 0.2" width="100%"></td>
-    <td width="50%"><img src="figures/networks/05_network_p1.png" alt="Network with p = 1" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_2/networks/04_network_p02.png" alt="Network with p = 0.2" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_2/networks/05_network_p1.png" alt="Network with p = 1" width="100%"></td>
   </tr>
 </table>
 
@@ -126,12 +126,12 @@ All have $m = nk/2 = 120$ edges. One network per value of $p$, with shortcuts in
 
 <table>
   <tr>
-    <td width="50%"><img src="figures/bar_charts/06_degrees_p0.png" alt="Degrees with p = 0" width="100%"></td>
-    <td width="50%"><img src="figures/bar_charts/07_degrees_p002.png" alt="Degrees with p = 0.02" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_2/bar_charts/06_degrees_p0.png" alt="Degrees with p = 0" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_2/bar_charts/07_degrees_p002.png" alt="Degrees with p = 0.02" width="100%"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="figures/bar_charts/08_degrees_p02.png" alt="Degrees with p = 0.2" width="100%"></td>
-    <td width="50%"><img src="figures/bar_charts/09_degrees_p1.png" alt="Degrees with p = 1" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_2/bar_charts/08_degrees_p02.png" alt="Degrees with p = 0.2" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_2/bar_charts/09_degrees_p1.png" alt="Degrees with p = 1" width="100%"></td>
   </tr>
 </table>
 
@@ -173,7 +173,7 @@ pip install -r requirements.txt
 python solutions/homework_2/solution.py
 ```
 
-The program prints the numeric report and saves the figures in `figures/`.
+The program prints the numeric report and saves the figures in `docs/figures/en/homework_2/`.
 
 ---
 

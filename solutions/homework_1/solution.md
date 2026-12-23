@@ -10,7 +10,7 @@ Exercise 1: Erdős–Rényi (ER) random networks $G(n,p)$, with $n = 50$ nodes.
 > Code: [`solution.py`](solution.py) · run with `python solution.py` (see [How to run](#how-to-run))
 > PDF version: [solution.pdf](solution.pdf)
 
-The whole solution follows the course slides **`07-Redes-Aleatorias.pdf`** (in Portuguese). Computations were done in Python (NetworkX + NumPy + SciPy) with a fixed seed (`SEED = 42`), so **the figures and numbers here are reproducible**. Figures follow the [shared theme](../../docs/plot_theme.md).
+The whole solution follows the course slides **`07-Redes-Aleatorias.pdf`** (in Portuguese). Computations were done in Python (NetworkX + NumPy + SciPy) with a fixed seed (`SEED = 42`), so **the figures and numbers here are reproducible**. Figures follow the [shared theme](../../docs/figures/plot_theme.md).
 
 ---
 
@@ -27,12 +27,12 @@ The networks are built with the algorithm of **slide 15**: start with $n$ isolat
 
 <table>
   <tr>
-    <td width="50%"><img src="figures/networks/01_network_subcritical.png" alt="Network: subcritical" width="100%"></td>
-    <td width="50%"><img src="figures/networks/02_network_critical.png" alt="Network: critical" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_1/networks/01_network_subcritical.png" alt="Network: subcritical" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_1/networks/02_network_critical.png" alt="Network: critical" width="100%"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="figures/networks/03_network_supercritical.png" alt="Network: supercritical" width="100%"></td>
-    <td width="50%"><img src="figures/networks/04_network_connected.png" alt="Network: connected" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_1/networks/03_network_supercritical.png" alt="Network: supercritical" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_1/networks/04_network_connected.png" alt="Network: connected" width="100%"></td>
   </tr>
 </table>
 
@@ -61,7 +61,7 @@ The observed values **agree with slides 39–42**:
 
 The **phase transition** curve (fraction $N_\mathcal{G}/n$ versus $\langle k\rangle$, as on slide 38) places the four chosen points:
 
-![Phase transition](figures/line_charts/09_phase_transition.png)
+![Phase transition](../../docs/figures/en/homework_1/line_charts/09_phase_transition.png)
 
 The jump of the giant component happens at $\langle k\rangle=1$ (yellow line) and saturation ($N_\mathcal{G}/n\to 1$) from $\langle k\rangle=\ln n$ (green line).
 
@@ -71,12 +71,12 @@ Degrees follow a **binomial** $\text{Bin}(n-1,p)$ (slide 22), well approximated 
 
 <table>
   <tr>
-    <td width="50%"><img src="figures/bar_charts/05_degrees_subcritical.png" alt="Degree distribution: subcritical" width="100%"></td>
-    <td width="50%"><img src="figures/bar_charts/06_degrees_critical.png" alt="Degree distribution: critical" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_1/bar_charts/05_degrees_subcritical.png" alt="Degree distribution: subcritical" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_1/bar_charts/06_degrees_critical.png" alt="Degree distribution: critical" width="100%"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="figures/bar_charts/07_degrees_supercritical.png" alt="Degree distribution: supercritical" width="100%"></td>
-    <td width="50%"><img src="figures/bar_charts/08_degrees_connected.png" alt="Degree distribution: connected" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_1/bar_charts/07_degrees_supercritical.png" alt="Degree distribution: supercritical" width="100%"></td>
+    <td width="50%"><img src="../../docs/figures/en/homework_1/bar_charts/08_degrees_connected.png" alt="Degree distribution: connected" width="100%"></td>
   </tr>
 </table>
 
@@ -158,7 +158,7 @@ pip install -r requirements.txt
 python solutions/homework_1/solution.py
 ```
 
-The program prints the numeric report and saves the figures in `figures/`.
+The program prints the numeric report and saves the figures in `docs/figures/en/homework_1/`.
 
 ---
 
